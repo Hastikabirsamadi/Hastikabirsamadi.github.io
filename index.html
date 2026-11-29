@@ -97,7 +97,7 @@
             </div>
             <div class="about-stat">
               <span class="about-stat-val">71<span class="about-stat-denom">st</span></span>
-              <span class="about-stat-label">nationwide entrance exam rank<br><small>among 145,000+</small></span>
+              <span class="about-stat-label">nationwide entrance exam rank<br><small>among more than 145,000</small></span>
             </div>
             <div class="about-stat">
               <span class="about-stat-val">8</span>
@@ -130,7 +130,7 @@
                 <h3 class="edu-degree">Farzanegan 2 High School</h3>
                 <span class="edu-year">2017 – 2022</span>
               </div>
-              <p class="edu-inst">National Organisation for Development of Exceptional Talents of Iran</p>
+              <p class="edu-inst">National Organization for Development of Exceptional Talents of Iran</p>
             </article>
 
           </div>
@@ -141,8 +141,8 @@
           <article class="honor-item">
             <div class="honor-icon" aria-hidden="true"><i class="fas fa-award"></i></div>
             <div>
-              <p class="honor-text">Ranked <strong>71st</strong> in the nationwide Iranian Universities Entrance Examination</p>
-              <p class="honor-sub">Among 145,000+ &nbsp;·&nbsp; 2022</p>
+              <p class="honor-text">Ranked <strong>71st</strong> in the nationwide Iranian University Entrance Examination</p>
+              <p class="honor-sub">Among more than 145,000 participants &nbsp;·&nbsp; 2022</p>
             </div>
           </article>
         </div>
@@ -163,13 +163,14 @@
             <div class="timeline-body">
               <h3 class="timeline-role">Research Assistant</h3>
               <p class="timeline-org">Amirkabir University of Technology</p>
-              <p class="timeline-sup">Supervisor: Dr. Fatemeh Zare-Mirakabad</p>
+              <p class="timeline-sup">Supervisor: Dr. Fatemeh Zare-Mirakabad &nbsp;·&nbsp; Dept. of Mathematics &amp; Computer Science</p>
               <ul class="timeline-bullets">
-                <li>Probing ERNIE-RNA, a transformer RNA language model trained with a base-pairing prior.</li>
-                <li>Built a dataset of 329 non-redundant RNA chains from the PDB (validated against Rfam, base pairs from FR3D).</li>
-                <li>Scored all 144 attention maps: one head (layer 11, head 6) beats every other head, chance and the model's built-in pairing prior (mean AUPRC 0.65).</li>
-                <li>Ran causal ablations on 104 chains with paired Wilcoxon tests: heads 2, 5 and 9 feed it, and switching off head 2 across all layers drops AUPRC from 0.65 to 0.49 (−24%, worse on 99 of 104 chains). The signal is spread across layers.</li>
-                <li>Now extending the analysis to embeddings.</li>
+                <li>Investigating what a pretrained RNA language model (ERNIE-RNA, a transformer trained with a base-pairing prior) has learned about RNA structure, by treating each attention head as a predictor of base pairs.</li>
+                <li>Built a labeled, non-redundant dataset of 329 RNA chains with family labels, starting from 3,543 BGSU representative PDB structures and filtering by resolution, length, chain continuity, gaps, modified nucleotides and sequence redundancy; validated against Rfam, with ground-truth base pairs from FR3D annotations.</li>
+                <li>Scored all 144 attention maps and found that one head (layer 11, head 6) recovers canonical base pairs with a mean AUPRC of 0.65, outperforming every other head and layer and far above both chance and the model’s built-in pairing prior.</li>
+                <li>Ran causal ablation experiments on attention heads (104 chains, paired Wilcoxon tests) and showed that heads 2, 5 and 9 feed the base-pair head. Switching off head 2 across all layers dropped AUPRC from 0.65 to 0.49 (−24%, worse on 99 of 104 chains).</li>
+                <li>Showed that the pairing signal is spread across layers rather than stored in one: single-layer effects added up to only a quarter of the all-layer effect, and only layer 10 was needed for canonical pairs.</li>
+                <li>Now extending the analysis to the model’s embeddings.</li>
               </ul>
               <div class="timeline-tags">
                 <span class="ttag">ERNIE-RNA</span>
@@ -188,10 +189,13 @@
               <h3 class="timeline-role">Research Intern</h3>
               <p class="timeline-org">Iran Telecommunication Research Center (ITRC)</p>
               <ul class="timeline-bullets">
-                <li>Fine-tuned XLM-RoBERTa for 3-class Persian sentiment classification in three rounds.</li>
-                <li>Found that the first model never predicted the neutral class (about 6% of its data), which accuracy hid.</li>
-                <li>Merged two datasets (13,947 examples): accuracy rose from 64% to 81% and macro F1 from 0.40 to 0.73 on a test set cleaned of training overlap.</li>
-                <li>On Telegram comments: 73% accuracy and 0.69 macro F1 on 2,387 examples.</li>
+                <li>Compared multilingual transformer models and selected XLM-RoBERTa as the base model for Persian sentiment classification.</li>
+                <li>Cleaned and unified Persian text data from Twitter and Telegram.</li>
+                <li>Fine-tuned XLM-RoBERTa for 3-class sentiment classification of Persian social media text over three training rounds, using PyTorch and Hugging Face Transformers.</li>
+                <li>Found that the first model never predicted the neutral class, which made up only about 6% of its data, a failure that accuracy alone hid.</li>
+                <li>Merged two datasets with different label schemes into a 13,947-example corpus, raising accuracy from 64% to 81% and macro F1 from 0.40 to 0.73 on a test set cleaned of overlap with the training data.</li>
+                <li>Extended the approach to Telegram comments, reaching 73% accuracy and 0.69 macro F1 on 2,387 test examples.</li>
+                <li>Conducted error analysis and documented results.</li>
               </ul>
               <a href="https://github.com/Hastikabirsamadi/XLM-RoBERTa_finetune_sentiment_analysis_persian" class="repo-link" target="_blank" rel="noopener">
                 <i class="fab fa-github" aria-hidden="true"></i> Code on GitHub
@@ -217,7 +221,7 @@
           <div class="project-header">
             <div>
               <h3 class="project-name">Interpretable VAE (expiMap) on cutaneous T-cell lymphoma data</h3>
-              <p class="project-context">2026</p>
+              <p class="project-context">Independent project &nbsp;·&nbsp; 2026</p>
             </div>
             <div class="project-stack">
               <span class="ttag">Python</span>
@@ -227,10 +231,11 @@
             </div>
           </div>
           <ul class="project-bullets">
-            <li>Mapped 47,325 blood cells from 48 donors onto a healthy reference atlas.</li>
-            <li>Found that about 70% of pathway latent units had collapsed (65 to 68 of about 245 informative; KL about 0.000002 vs 0.1 to 3).</li>
-            <li>Using only the informative units raised cross-seed agreement of pathway scores from 0.03–0.06 to 0.89.</li>
-            <li>Added an <code>alive_terms</code> method in my fork of scArches.</li>
+            <li>Applied expiMap, an interpretable variational autoencoder whose latent units correspond to biological pathways, to 47,325 blood cells from 48 cutaneous T-cell lymphoma donors by mapping them onto a healthy reference atlas.</li>
+            <li>90% of malignant cells were placed on CD4+ T cells (median confidence 0.93), stable across seeds.</li>
+            <li>Found that about 70% of the pathway latent units had collapsed: only 65 to 68 of about 245 carried information (KL about 0.000002 vs 0.1 to 3). Restricting the analysis to living pathways raised the cross-seed agreement of pathway scores from 0.03–0.06 to 0.89.</li>
+            <li>On living pathways, cancer effects became reproducible, with 4 pathways consistent across all seeds (0.4 expected by chance), including NLR signalling.</li>
+            <li>Added an <code>alive_terms</code> method to the expiMap model in my fork of scArches to detect collapsed units.</li>
           </ul>
           <a href="https://github.com/Hastikabirsamadi/scArches-expiMap-cancer-pathways" class="repo-link" target="_blank" rel="noopener">
             <i class="fab fa-github" aria-hidden="true"></i> Code on GitHub
@@ -238,9 +243,12 @@
         </article>
 
         <article class="project-card">
-          <h3 class="project-name">Hipka</h3>
-          <p class="project-subtitle">Android music streaming app in Kotlin and Jetpack Compose &nbsp;·&nbsp; team of 3 &nbsp;·&nbsp; July 2026</p>
-          <p class="project-subtitle">My part: audio playback (Media3 ExoPlayer, background playback, queue, caching), Now Playing screen, premium-only offline downloads with WorkManager.</p>
+          <h3 class="project-name">Hipka: Android Music Streaming App</h3>
+          <p class="project-context">University mobile programming project &nbsp;·&nbsp; team of 3 &nbsp;·&nbsp; July 2026</p>
+          <ul class="project-bullets project-bullets--card">
+            <li>Music streaming app in Kotlin and Jetpack Compose. I built the audio playback system (Media3 ExoPlayer, background playback, queues, stream caching) and the Now Playing screen with a sleep timer, playback speed and fade transitions.</li>
+            <li>Implemented premium-only offline downloads with WorkManager, including automatic retries and progress notifications.</li>
+          </ul>
           <a href="https://github.com/Parand1khalili/Hipka_Music" class="repo-link" target="_blank" rel="noopener">
             <i class="fab fa-github" aria-hidden="true"></i> Code on GitHub
           </a>
@@ -248,8 +256,11 @@
 
         <article class="project-card">
           <h3 class="project-name">TOEFL Writing Practice Web App</h3>
-          <p class="project-subtitle">Software Engineering course &nbsp;·&nbsp; team of 4 &nbsp;·&nbsp; Nov 2024 – Jan 2025</p>
-          <p class="project-subtitle">Django backend and MySQL database; sign-up, login and exam flow.</p>
+          <p class="project-context">Software Engineering course project &nbsp;·&nbsp; team of 4 &nbsp;·&nbsp; Nov 2024 – Jan 2025</p>
+          <ul class="project-bullets project-bullets--card">
+            <li>Django backend and MySQL database for a TOEFL writing practice service that is part of a class-wide English-learning platform.</li>
+            <li>Implemented sign-up, login and an exam flow that selects random questions, scores answers and stores the results.</li>
+          </ul>
           <a href="https://github.com/Hastikabirsamadi/Software-Engineering-1403-01_G1" class="repo-link" target="_blank" rel="noopener">
             <i class="fab fa-github" aria-hidden="true"></i> Code on GitHub
           </a>
@@ -299,6 +310,8 @@
               <span class="tag">Java</span>
               <span class="tag">Kotlin</span>
               <span class="tag">SQL</span>
+              <span class="tag">R</span>
+              <span class="tag">Assembly</span>
             </div>
           </div>
 
@@ -306,12 +319,13 @@
             <h4 class="skill-group-label">ML &amp; Data</h4>
             <div class="skill-tags">
               <span class="tag tag--hi">PyTorch</span>
-              <span class="tag tag--hi">Scikit-learn</span>
               <span class="tag tag--hi">Hugging Face Transformers</span>
+              <span class="tag tag--hi">scikit-learn</span>
+              <span class="tag">Weights &amp; Biases</span>
               <span class="tag">Pandas</span>
               <span class="tag">NumPy</span>
+              <span class="tag">SciPy</span>
               <span class="tag">Matplotlib</span>
-              <span class="tag">Weights &amp; Biases</span>
             </div>
           </div>
 
@@ -320,9 +334,11 @@
             <div class="skill-tags">
               <span class="tag tag--hi">Scanpy</span>
               <span class="tag tag--hi">AnnData</span>
-              <span class="tag tag--hi">scArches</span>
-              <span class="tag">scRNA-seq pipelines</span>
               <span class="tag">RNA-seq analysis</span>
+              <span class="tag">PDB</span>
+              <span class="tag">FR3D</span>
+              <span class="tag">Rfam</span>
+              <span class="tag">Infernal (cmscan)</span>
             </div>
           </div>
 
@@ -330,8 +346,9 @@
             <h4 class="skill-group-label">Tools &amp; Platforms</h4>
             <div class="skill-tags">
               <span class="tag">Git &amp; GitHub</span>
-              <span class="tag">Docker</span>
               <span class="tag">Django</span>
+              <span class="tag">Jetpack Compose</span>
+              <span class="tag">Docker</span>
               <span class="tag">Linux / Bash</span>
               <span class="tag">LaTeX</span>
             </div>
@@ -341,7 +358,7 @@
             <h4 class="skill-group-label">Languages</h4>
             <div class="skill-tags">
               <span class="tag tag--hi">Persian: native</span>
-              <span class="tag tag--hi">English: TOEFL iBT, band 5.5/6 (CEFR C1)</span>
+              <span class="tag tag--hi">English: TOEFL iBT, band 5.5/6 (CEFR C1), Sep 2026</span>
             </div>
           </div>
 
@@ -354,6 +371,22 @@
       <div class="container">
         <h2 class="section-title" id="courses-title">Related Courses &amp; Workshops</h2>
         <div class="courses-list" role="list">
+
+          <div class="course-item" role="listitem">
+            <div class="course-main">
+              <span class="course-year">2026</span>
+              <h3 class="course-name">Hacking Cancer’s Source Code with NGS Workshop</h3>
+              <p class="course-org">School of Biological Sciences, Institute for Research in Fundamental Sciences (IPM)</p>
+            </div>
+          </div>
+
+          <div class="course-item" role="listitem">
+            <div class="course-main">
+              <span class="course-year">2026</span>
+              <h3 class="course-name">Single-cell RNA-seq Workshop</h3>
+              <p class="course-org">Institute for Research in Fundamental Sciences (IPM)</p>
+            </div>
+          </div>
 
           <div class="course-item" role="listitem">
             <div class="course-main">
@@ -374,7 +407,7 @@
           <div class="course-item" role="listitem">
             <div class="course-main">
               <span class="course-year">2026</span>
-              <h3 class="course-name">RNA-seq Data Analysis Workshop</h3>
+              <h3 class="course-name">Hands-on Workshop RNA-seq Based Drug Target Discovery</h3>
               <p class="course-org">Genome Guide (online)</p>
             </div>
           </div>
@@ -382,15 +415,7 @@
           <div class="course-item" role="listitem">
             <div class="course-main">
               <span class="course-year">2024</span>
-              <h3 class="course-name">Fundamentals of Bioinformatics</h3>
-              <p class="course-org">Amirkabir University of Technology</p>
-            </div>
-          </div>
-
-          <div class="course-item" role="listitem">
-            <div class="course-main">
-              <span class="course-year">2023</span>
-              <h3 class="course-name">Introduction to NLP: Basic Concepts, Preprocessing and Representations</h3>
+              <h3 class="course-name">Fundamentals of Bioinformatics (graduate-level course, 18/20)</h3>
               <p class="course-org">Amirkabir University of Technology</p>
             </div>
           </div>
@@ -412,14 +437,15 @@
           <h3 class="teaching-course">Microprocessors &amp; Assembly Language</h3>
           <p class="teaching-org">Amirkabir University of Technology (Undergraduate)</p>
           <ul class="timeline-bullets">
-            <li>Led and coordinated the TA team — assigned tasks, distributed responsibilities, and ensured consistent grading standards.</li>
-            <li>Planned assessments (assignments, quizzes, projects) and oversaw QA of questions, model answers, and rubrics.</li>
-            <li>Served as primary intermediary between students and the instructor, handling escalations and communicating course updates.</li>
+            <li>Led and coordinated the TA team: assigned tasks, distributed responsibilities and ensured consistent grading standards.</li>
+            <li>Planned assessments (assignments, quizzes, projects) and oversaw the quality of questions, model answers and rubrics.</li>
+            <li>Served as the primary intermediary between students and the instructor.</li>
           </ul>
         </article>
 
         <div class="teaching-other">
-          <h4 class="teaching-other-label">Additional TA Appointments</h4>
+          <h4 class="teaching-other-label">Additional TA Appointments &nbsp;·&nbsp; 2023 – 2026</h4>
+          <p class="teaching-other-desc">Prepared homework questions and solution sets, and graded assignments and projects with constructive feedback.</p>
           <div class="teaching-other-list">
             <div class="teaching-other-item">
               <span class="teaching-other-course">Computer Networks</span>

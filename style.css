@@ -481,6 +481,7 @@ strong, b { font-weight: 600; }
   position: relative;
 }
 .project-bullets li::before { content: '–'; position: absolute; left: 0; color: var(--primary); opacity: 0.55; }
+.project-bullets--card { margin-top: 0.85rem; }
 .project-bullets code { font-family: var(--font-mono); font-size: 0.9em; overflow-wrap: anywhere; }
 .repo-link {
   display: inline-flex;
@@ -597,6 +598,7 @@ strong, b { font-weight: 600; }
   color: var(--text-3);
   margin-bottom: 0.75rem;
 }
+.teaching-other-desc { font-size: 0.88rem; color: var(--text-2); margin-bottom: 0.85rem; }
 .teaching-other-list { display: flex; flex-direction: column; }
 .teaching-other-item {
   display: flex;
