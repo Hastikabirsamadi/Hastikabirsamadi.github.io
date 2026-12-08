@@ -1,523 +1,794 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hasti KabirSamadi — Machine Learning · Computational Biology · Interpretable Models</title>
-  <meta name="description" content="Hasti KabirSamadi, final-year Computer Engineering student at Amirkabir University of Technology, working on machine learning, what models learn and how to test it, with applications to biology." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hasti KabirSamadi, final-year Computer Engineering student at Amirkabir University of Technology, working on machine learning, what models learn and how to test it, with applications to biology.">
+<title>Hasti KabirSamadi · Machine learning & computational biology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Vazirmatn:wght@500;700&display=swap">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:#FCEFF5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='none' stroke='%237C54C4' stroke-opacity='.11' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M30 16 l12 7 v14 l-12 7 l-12 -7 v-14z'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3Cpath d='M96 120 q10 -12 20 0 t20 0 t20 0'/%3E%3Ccircle cx='130' cy='36' r='4'/%3E%3Ccircle cx='148' cy='48' r='4'/%3E%3Cpath d='M133 39 l11 7'/%3E%3Ccircle cx='48' cy='130' r='10'/%3E%3Ccircle cx='51' cy='127' r='3.5'/%3E%3C/g%3E%3Cg fill='none' stroke='%23E58FB2' stroke-opacity='.16' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M90 60 c6 -10 14 -10 20 0 s14 10 20 0'/%3E%3Cpath d='M150 150 h8 M154 146 v8'/%3E%3C/g%3E%3C/svg%3E");color:#221B3F;font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#1434A4;text-underline-offset:3px}
+a:hover{color:#A8326A}
+:focus-visible{outline:3px solid #1434A4;outline-offset:3px;border-radius:8px}
+::selection{background:#FFD66B}
+@keyframes floatA{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(4deg)}}
+@keyframes floatB{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(10px) rotate(-6deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes bubble{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-26px);opacity:0}}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.07)}}
+@keyframes lick{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}}
+@keyframes pawbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes swipe{0%,55%,100%{transform:rotate(0)}70%{transform:rotate(-30deg)}85%{transform:rotate(6deg)}}
+@keyframes swipeUp{0%,55%,100%{transform:rotate(0)}72%{transform:rotate(22deg)}}
+@keyframes roll{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(9px) rotate(200deg)}}
+@keyframes swing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@keyframes zz{0%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(9px,-16px);opacity:0}}
+@media (max-width:640px){[data-cat]{display:none!important}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.p2:hover{background:#F8D3E3 !important;color:#221B3F !important}
+.p3:hover{background:#E8E0FA !important;color:#221B3F !important}
+.p4:hover{background:#EE9DBC !important;color:#221B3F !important;transform:translateY(-1px) !important}
+.p5:hover{transform:translate(-2px,-2px) !important;box-shadow:6px 6px 0 #221B3F !important;color:#221B3F !important;background:#EE9DBC !important}
+.p7:hover{transform:translate(-2px,-2px) !important;box-shadow:6px 6px 0 #221B3F !important;background:#FCE7F0 !important}
+.p8:hover{background:#F4AFC8 !important;color:#221B3F !important}
+.p9:hover{transform:translate(-2px,-2px) !important;box-shadow:7px 7px 0 #221B3F !important}
+.p10:hover{transform:translate(-2px,-4px) rotate(-.6deg) !important;box-shadow:7px 9px 0 #221B3F !important}
+.p11:hover{transform:translate(-2px,-4px) rotate(.6deg) !important;box-shadow:7px 9px 0 #221B3F !important}
+.p12:hover{transform:translateY(-2px) rotate(-2deg) !important}
+.p13:hover{transform:translateY(-2px) rotate(2deg) !important}
+.p14:hover{color:#FFFFFF !important}
+.p1:focus{top:12px !important}
+.p6:active{transform:translate(2px,2px) !important;box-shadow:1px 1px 0 #221B3F !important}
+#cv-menu[hidden]{display:none!important}
+</style>
 </head>
 <body>
+<a class="p1" href="#main" style="position:absolute;left:12px;top:-60px;z-index:100;background:#221B3F;color:#FFFFFF;padding:10px 16px;border-radius:12px;font-weight:700">Skip to content</a>
 
-  <!-- ─── NAV ─────────────────────────────────────────────── -->
-  <nav id="navbar" role="navigation" aria-label="Main navigation">
-    <div class="nav-inner">
-      <a class="nav-brand" href="#hero" aria-label="Home">
-        <span class="nav-brand-icon" aria-hidden="true"><i class="fas fa-dna"></i></span>
-        Hasti KabirSamadi
-      </a>
-      <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links" id="nav-links" role="list">
-        <li><a href="#about"     class="nav-link">About</a></li>
-        <li><a href="#education" class="nav-link">Education</a></li>
-        <li><a href="#research"  class="nav-link">Research</a></li>
-        <li><a href="#projects"  class="nav-link">Projects</a></li>
-        <li><a href="#interests" class="nav-link">Interests</a></li>
-        <li><a href="#skills"    class="nav-link">Skills</a></li>
-        <li><a href="#courses"   class="nav-link">Courses</a></li>
-        <li><a href="#teaching"  class="nav-link">Teaching</a></li>
-        <li><a href="#hero"      class="nav-link nav-cv">CVs</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- ─── HERO ─────────────────────────────────────────────── -->
-  <header id="hero" role="banner">
-    <div class="hero-seq-bg" aria-hidden="true"></div>
-    <div class="hero-inner container">
-      <div class="hero-text">
-        <p class="hero-eyebrow">Machine Learning &nbsp;·&nbsp; Computational Biology &nbsp;·&nbsp; Interpretable Models</p>
-        <h1 class="hero-name">Hasti<br />KabirSamadi</h1>
-        <p class="hero-affil">Amirkabir University of Technology &nbsp;·&nbsp; Tehran, Iran</p>
-        <div class="hero-contact">
-          <a href="mailto:hastikabirsamadi@gmail.com" class="hero-contact-link">
-            <i class="fas fa-envelope" aria-hidden="true"></i>
-            hastikabirsamadi@gmail.com
-          </a>
-          <a href="https://github.com/Hastikabirsamadi" class="hero-contact-link" target="_blank" rel="noopener">
-            <i class="fab fa-github" aria-hidden="true"></i>
-            github.com/Hastikabirsamadi
-          </a>
-          <a href="https://www.linkedin.com/in/hasti-kabirsamadi-0779b7319" class="hero-contact-link" target="_blank" rel="noopener">
-            <i class="fab fa-linkedin" aria-hidden="true"></i>
-            linkedin.com/in/hasti-kabirsamadi-0779b7319
-          </a>
-        </div>
-        <div class="hero-actions">
-          <a href="#research" class="btn-primary">View Research</a>
-        </div>
-        <div class="hero-actions hero-cvs">
-          <a href="cv-bioinformatics.pdf" class="btn-ghost" target="_blank" rel="noopener">CV (Bioinformatics)</a>
-          <a href="cv-cs.pdf" class="btn-ghost" target="_blank" rel="noopener">CV (Computer Science)</a>
-          <a href="cv-ai.pdf" class="btn-ghost" target="_blank" rel="noopener">CV (AI)</a>
-        </div>
-      </div>
-    </div>
-    <a class="hero-scroll" href="#about" aria-label="Scroll to About">
-      <i class="fas fa-chevron-down" aria-hidden="true"></i>
+<nav aria-label="Main" style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:14px clamp(10px,3vw,24px) 0;pointer-events:none">
+  <div style="pointer-events:auto;display:flex;align-items:center;gap:6px;max-width:100%;min-width:0;padding:6px;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2.5px solid #221B3F;border-radius:999px;box-shadow:4px 4px 0 #221B3F">
+    <a class="p2" href="#top" style="flex:none;display:flex;align-items:center;gap:8px;padding:3px 14px 3px 3px;border-radius:999px;background:#FCE7F0;text-decoration:none;color:#221B3F;font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;white-space:nowrap">
+      <span style="display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#FFFFFF;border:2px solid #221B3F"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="68" rx="36" ry="34" fill="#F7D5BE" stroke="#221B3F" stroke-width="5"></ellipse><path d="M96 66 Q100 36 80 26 Q56 16 36 28 Q20 40 23 72 Q28 62 33 64 Q40 50 54 49 Q68 47 76 40 Q85 48 92 47 Q96 55 96 66Z" fill="#A8754C" stroke="#221B3F" stroke-width="5" stroke-linejoin="round"></path><ellipse cx="47" cy="72" rx="4.5" ry="6" fill="#221B3F"></ellipse><ellipse cx="73" cy="72" rx="4.5" ry="6" fill="#221B3F"></ellipse><path d="M52 86 Q60 93 68 86" fill="none" stroke="#221B3F" stroke-width="4.5" stroke-linecap="round"></path></svg></span>
+      Hasti
     </a>
-  </header>
-
-  <main>
-
-    <!-- ─── ABOUT ────────────────────────────────────────────── -->
-    <section id="about" class="section" aria-labelledby="about-title">
-      <div class="container">
-        <h2 class="section-title" id="about-title">About</h2>
-        <div class="about-grid">
-          <p class="about-text">
-            I am a final-year Computer Engineering student at Amirkabir University of Technology
-            (Tehran Polytechnic). I work on machine learning, in particular on what models learn
-            and how to test it, with applications to biology.
-          </p>
-          <div class="about-stats">
-            <div class="about-stat">
-              <span class="about-stat-val">17.39<span class="about-stat-denom">/20</span></span>
-              <span class="about-stat-label">GPA (overall)</span>
-            </div>
-            <div class="about-stat">
-              <span class="about-stat-val">18.80<span class="about-stat-denom">/20</span></span>
-              <span class="about-stat-label">GPA (last four semesters)</span>
-            </div>
-            <div class="about-stat">
-              <span class="about-stat-val">71<span class="about-stat-denom">st</span></span>
-              <span class="about-stat-label">nationwide entrance exam rank<br><small>among more than 145,000</small></span>
-            </div>
-            <div class="about-stat">
-              <span class="about-stat-val">8</span>
-              <span class="about-stat-label">TA appointments</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── EDUCATION & HONORS ───────────────────────────────── -->
-    <section id="education" class="section section--alt" aria-labelledby="edu-title">
-      <div class="container edu-grid">
-
-        <div class="edu-col">
-          <h2 class="section-title" id="edu-title">Education</h2>
-          <div class="edu-items">
-
-            <article class="edu-item">
-              <div class="edu-item-header">
-                <h3 class="edu-degree">B.Sc. in Computer Engineering</h3>
-                <span class="edu-year">2022 – expected 2027</span>
-              </div>
-              <p class="edu-inst">Amirkabir University of Technology (Tehran Polytechnic) &nbsp;·&nbsp; Iran</p>
-              <p class="edu-gpa">GPA: <strong>17.39 / 20</strong> overall &nbsp;·&nbsp; <strong>18.80 / 20</strong> over the last four semesters</p>
-            </article>
-
-            <article class="edu-item">
-              <div class="edu-item-header">
-                <h3 class="edu-degree">Farzanegan 2 High School</h3>
-                <span class="edu-year">2017 – 2022</span>
-              </div>
-              <p class="edu-inst">National Organization for Development of Exceptional Talents of Iran</p>
-            </article>
-
-          </div>
-        </div>
-
-        <div class="edu-col">
-          <h2 class="section-title">Honors &amp; Awards</h2>
-          <article class="honor-item">
-            <div class="honor-icon" aria-hidden="true"><i class="fas fa-award"></i></div>
-            <div>
-              <p class="honor-text">Ranked <strong>71st</strong> in the nationwide Iranian University Entrance Examination</p>
-              <p class="honor-sub">Among more than 145,000 participants &nbsp;·&nbsp; 2022</p>
-            </div>
-          </article>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ─── RESEARCH EXPERIENCE ───────────────────────────────── -->
-    <section id="research" class="section section--alt" aria-labelledby="research-title">
-      <div class="container">
-        <h2 class="section-title" id="research-title">Research Experience</h2>
-        <div class="timeline" role="list">
-
-          <article class="timeline-item" role="listitem">
-            <div class="timeline-meta">
-              <span class="timeline-date">2026 – present</span>
-            </div>
-            <div class="timeline-body">
-              <h3 class="timeline-role">Research Assistant</h3>
-              <p class="timeline-org">Amirkabir University of Technology</p>
-              <p class="timeline-sup">Supervisor: Dr. Fatemeh Zare-Mirakabad &nbsp;·&nbsp; Dept. of Mathematics &amp; Computer Science</p>
-              <ul class="timeline-bullets">
-                <li>Investigating what a pretrained RNA language model (ERNIE-RNA, a transformer trained with a base-pairing prior) has learned about RNA structure, by treating each attention head as a predictor of base pairs.</li>
-                <li>Built a labeled, non-redundant dataset of 329 RNA chains with family labels, starting from 3,543 BGSU representative PDB structures and filtering by resolution, length, chain continuity, gaps, modified nucleotides and sequence redundancy; validated against Rfam, with ground-truth base pairs from FR3D annotations.</li>
-                <li>Scored all 144 attention maps and found that one head (layer 11, head 6) recovers canonical base pairs with a mean AUPRC of 0.65, outperforming every other head and layer and far above both chance and the model’s built-in pairing prior.</li>
-                <li>Ran causal ablation experiments on attention heads (104 chains, paired Wilcoxon tests) and showed that heads 2, 5 and 9 feed the base-pair head. Switching off head 2 across all layers dropped AUPRC from 0.65 to 0.49 (−24%, worse on 99 of 104 chains).</li>
-                <li>Showed that the pairing signal is spread across layers rather than stored in one: single-layer effects added up to only a quarter of the all-layer effect, and only layer 10 was needed for canonical pairs.</li>
-                <li>Now extending the analysis to the model’s embeddings.</li>
-              </ul>
-              <div class="timeline-tags">
-                <span class="ttag">ERNIE-RNA</span>
-                <span class="ttag">Attention Probing</span>
-                <span class="ttag">Causal Ablation</span>
-                <span class="ttag">PyTorch</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="timeline-item" role="listitem">
-            <div class="timeline-meta">
-              <span class="timeline-date">Summer 2025</span>
-            </div>
-            <div class="timeline-body">
-              <h3 class="timeline-role">Research Intern</h3>
-              <p class="timeline-org">Iran Telecommunication Research Center (ITRC)</p>
-              <ul class="timeline-bullets">
-                <li>Compared multilingual transformer models and selected XLM-RoBERTa as the base model for Persian sentiment classification.</li>
-                <li>Cleaned and unified Persian text data from Twitter and Telegram.</li>
-                <li>Fine-tuned XLM-RoBERTa for 3-class sentiment classification of Persian social media text over three training rounds, using PyTorch and Hugging Face Transformers.</li>
-                <li>Found that the first model never predicted the neutral class, which made up only about 6% of its data, a failure that accuracy alone hid.</li>
-                <li>Merged two datasets with different label schemes into a 13,947-example corpus, raising accuracy from 64% to 81% and macro F1 from 0.40 to 0.73 on a test set cleaned of overlap with the training data.</li>
-                <li>Extended the approach to Telegram comments, reaching 73% accuracy and 0.69 macro F1 on 2,387 test examples.</li>
-                <li>Conducted error analysis and documented results.</li>
-              </ul>
-              <a href="https://github.com/Hastikabirsamadi/XLM-RoBERTa_finetune_sentiment_analysis_persian" class="repo-link" target="_blank" rel="noopener">
-                <i class="fab fa-github" aria-hidden="true"></i> Code on GitHub
-              </a>
-              <div class="timeline-tags">
-                <span class="ttag">XLM-RoBERTa</span>
-                <span class="ttag">Sentiment Analysis</span>
-                <span class="ttag">Multilingual NLP</span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── PROJECTS ─────────────────────────────────────────── -->
-    <section id="projects" class="section" aria-labelledby="projects-title">
-      <div class="container">
-        <h2 class="section-title" id="projects-title">Projects</h2>
-
-        <article class="project-card">
-          <div class="project-header">
-            <div>
-              <h3 class="project-name">Interpretable VAE (expiMap) on cutaneous T-cell lymphoma data</h3>
-              <p class="project-context">Independent project &nbsp;·&nbsp; 2026</p>
-            </div>
-            <div class="project-stack">
-              <span class="ttag">Python</span>
-              <span class="ttag">PyTorch</span>
-              <span class="ttag">scArches</span>
-              <span class="ttag">scRNA-seq</span>
-            </div>
-          </div>
-          <ul class="project-bullets">
-            <li>Applied expiMap, an interpretable variational autoencoder whose latent units correspond to biological pathways, to 47,325 blood cells from 48 cutaneous T-cell lymphoma donors by mapping them onto a healthy reference atlas.</li>
-            <li>90% of malignant cells were placed on CD4+ T cells (median confidence 0.93), stable across seeds.</li>
-            <li>Found that about 70% of the pathway latent units had collapsed: only 65 to 68 of about 245 carried information (KL about 0.000002 vs 0.1 to 3). Restricting the analysis to living pathways raised the cross-seed agreement of pathway scores from 0.03–0.06 to 0.89.</li>
-            <li>On living pathways, cancer effects became reproducible, with 4 pathways consistent across all seeds (0.4 expected by chance), including NLR signalling.</li>
-            <li>Added an <code>alive_terms</code> method to the expiMap model in my fork of scArches to detect collapsed units.</li>
-          </ul>
-          <a href="https://github.com/Hastikabirsamadi/scArches-expiMap-cancer-pathways" class="repo-link" target="_blank" rel="noopener">
-            <i class="fab fa-github" aria-hidden="true"></i> Code on GitHub
-          </a>
-        </article>
-
-        <article class="project-card">
-          <h3 class="project-name">Hipka: Android Music Streaming App</h3>
-          <p class="project-context">University mobile programming project &nbsp;·&nbsp; team of 3 &nbsp;·&nbsp; July 2026</p>
-          <ul class="project-bullets project-bullets--card">
-            <li>Music streaming app in Kotlin and Jetpack Compose. I built the audio playback system (Media3 ExoPlayer, background playback, queues, stream caching) and the Now Playing screen with a sleep timer, playback speed and fade transitions.</li>
-            <li>Implemented premium-only offline downloads with WorkManager, including automatic retries and progress notifications.</li>
-          </ul>
-          <a href="https://github.com/Parand1khalili/Hipka_Music" class="repo-link" target="_blank" rel="noopener">
-            <i class="fab fa-github" aria-hidden="true"></i> Code on GitHub
-          </a>
-        </article>
-
-        <article class="project-card">
-          <h3 class="project-name">TOEFL Writing Practice Web App</h3>
-          <p class="project-context">Software Engineering course project &nbsp;·&nbsp; team of 4 &nbsp;·&nbsp; Nov 2024 – Jan 2025</p>
-          <ul class="project-bullets project-bullets--card">
-            <li>Django backend and MySQL database for a TOEFL writing practice service that is part of a class-wide English-learning platform.</li>
-            <li>Implemented sign-up, login and an exam flow that selects random questions, scores answers and stores the results.</li>
-          </ul>
-          <a href="https://github.com/Hastikabirsamadi/Software-Engineering-1403-01_G1" class="repo-link" target="_blank" rel="noopener">
-            <i class="fab fa-github" aria-hidden="true"></i> Code on GitHub
-          </a>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ─── INTERESTS ─────────────────────────────────────────── -->
-    <section id="interests" class="section section--alt" aria-labelledby="interests-title">
-      <div class="container">
-        <h2 class="section-title" id="interests-title">Research Interests</h2>
-        <div class="interests-grid">
-
-          <article class="interest-card">
-            <div class="interest-icon" aria-hidden="true">
-              <i class="fas fa-project-diagram"></i>
-            </div>
-            <h3 class="interest-name">Machine Learning &amp;<br>Interpretability</h3>
-            <p class="interest-desc">What models learn, and how to test it.</p>
-          </article>
-
-          <article class="interest-card">
-            <div class="interest-icon" aria-hidden="true">
-              <i class="fas fa-dna"></i>
-            </div>
-            <h3 class="interest-name">Biological<br>Sequence Models</h3>
-            <p class="interest-desc">Transformer language models for biological sequences such as RNA.</p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── SKILLS ────────────────────────────────────────────── -->
-    <section id="skills" class="section" aria-labelledby="skills-title">
-      <div class="container">
-        <h2 class="section-title" id="skills-title">Skills &amp; Languages</h2>
-        <div class="skills-groups">
-
-          <div class="skill-group">
-            <h4 class="skill-group-label">Programming</h4>
-            <div class="skill-tags">
-              <span class="tag tag--hi">Python</span>
-              <span class="tag">C</span>
-              <span class="tag">C++</span>
-              <span class="tag">Java</span>
-              <span class="tag">Kotlin</span>
-              <span class="tag">SQL</span>
-              <span class="tag">R</span>
-              <span class="tag">Assembly</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h4 class="skill-group-label">ML &amp; Data</h4>
-            <div class="skill-tags">
-              <span class="tag tag--hi">PyTorch</span>
-              <span class="tag tag--hi">Hugging Face Transformers</span>
-              <span class="tag tag--hi">scikit-learn</span>
-              <span class="tag">Weights &amp; Biases</span>
-              <span class="tag">Pandas</span>
-              <span class="tag">NumPy</span>
-              <span class="tag">SciPy</span>
-              <span class="tag">Matplotlib</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h4 class="skill-group-label">Bioinformatics</h4>
-            <div class="skill-tags">
-              <span class="tag tag--hi">Scanpy</span>
-              <span class="tag tag--hi">AnnData</span>
-              <span class="tag">RNA-seq analysis</span>
-              <span class="tag">PDB</span>
-              <span class="tag">FR3D</span>
-              <span class="tag">Rfam</span>
-              <span class="tag">Infernal (cmscan)</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h4 class="skill-group-label">Tools &amp; Platforms</h4>
-            <div class="skill-tags">
-              <span class="tag">Git &amp; GitHub</span>
-              <span class="tag">Django</span>
-              <span class="tag">Jetpack Compose</span>
-              <span class="tag">Docker</span>
-              <span class="tag">Linux / Bash</span>
-              <span class="tag">LaTeX</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h4 class="skill-group-label">Languages</h4>
-            <div class="skill-tags">
-              <span class="tag tag--hi">Persian: native</span>
-              <span class="tag tag--hi">English: TOEFL iBT, band 5.5/6 (CEFR C1), Sep 2026</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── COURSES ───────────────────────────────────────────── -->
-    <section id="courses" class="section section--alt" aria-labelledby="courses-title">
-      <div class="container">
-        <h2 class="section-title" id="courses-title">Related Courses &amp; Workshops</h2>
-        <div class="courses-list" role="list">
-
-          <div class="course-item" role="listitem">
-            <div class="course-main">
-              <span class="course-year">2026</span>
-              <h3 class="course-name">Hacking Cancer’s Source Code with NGS Workshop</h3>
-              <p class="course-org">School of Biological Sciences, Institute for Research in Fundamental Sciences (IPM)</p>
-            </div>
-          </div>
-
-          <div class="course-item" role="listitem">
-            <div class="course-main">
-              <span class="course-year">2026</span>
-              <h3 class="course-name">Single-cell RNA-seq Workshop</h3>
-              <p class="course-org">Institute for Research in Fundamental Sciences (IPM)</p>
-            </div>
-          </div>
-
-          <div class="course-item" role="listitem">
-            <div class="course-main">
-              <span class="course-year">2026</span>
-              <h3 class="course-name">Linear Algebra for Machine Learning and Data Science</h3>
-              <p class="course-org">DeepLearning.AI (Coursera)</p>
-            </div>
-          </div>
-
-          <div class="course-item" role="listitem">
-            <div class="course-main">
-              <span class="course-year">2026</span>
-              <h3 class="course-name">Calculus for Machine Learning and Data Science</h3>
-              <p class="course-org">DeepLearning.AI (Coursera)</p>
-            </div>
-          </div>
-
-          <div class="course-item" role="listitem">
-            <div class="course-main">
-              <span class="course-year">2026</span>
-              <h3 class="course-name">Hands-on Workshop RNA-seq Based Drug Target Discovery</h3>
-              <p class="course-org">Genome Guide (online)</p>
-            </div>
-          </div>
-
-          <div class="course-item" role="listitem">
-            <div class="course-main">
-              <span class="course-year">2024</span>
-              <h3 class="course-name">Fundamentals of Bioinformatics (graduate-level course, 18/20)</h3>
-              <p class="course-org">Amirkabir University of Technology</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── TEACHING ──────────────────────────────────────────── -->
-    <section id="teaching" class="section" aria-labelledby="teaching-title">
-      <div class="container">
-        <h2 class="section-title" id="teaching-title">Teaching Experience</h2>
-
-        <article class="teaching-head">
-          <div class="teaching-head-meta">
-            <span class="teaching-badge">Head TA</span>
-            <span class="teaching-year">Fall 2025</span>
-          </div>
-          <h3 class="teaching-course">Microprocessors &amp; Assembly Language</h3>
-          <p class="teaching-org">Amirkabir University of Technology (Undergraduate)</p>
-          <ul class="timeline-bullets">
-            <li>Led and coordinated the TA team: assigned tasks, distributed responsibilities and ensured consistent grading standards.</li>
-            <li>Planned assessments (assignments, quizzes, projects) and oversaw the quality of questions, model answers and rubrics.</li>
-            <li>Served as the primary intermediary between students and the instructor.</li>
-          </ul>
-        </article>
-
-        <div class="teaching-other">
-          <h4 class="teaching-other-label">Additional TA Appointments &nbsp;·&nbsp; 2023 – 2026</h4>
-          <p class="teaching-other-desc">Prepared homework questions and solution sets, and graded assignments and projects with constructive feedback.</p>
-          <div class="teaching-other-list">
-            <div class="teaching-other-item">
-              <span class="teaching-other-course">Computer Networks</span>
-              <span class="teaching-other-term">Spring 2026</span>
-            </div>
-            <div class="teaching-other-item">
-              <span class="teaching-other-course">Software Testing</span>
-              <span class="teaching-other-term">Spring 2026</span>
-            </div>
-            <div class="teaching-other-item">
-              <span class="teaching-other-course">Software Engineering 2</span>
-              <span class="teaching-other-term">Fall 2025</span>
-            </div>
-            <div class="teaching-other-item">
-              <span class="teaching-other-course">Advanced Programming</span>
-              <span class="teaching-other-term">Fall 2024, Fall 2025</span>
-            </div>
-            <div class="teaching-other-item">
-              <span class="teaching-other-course">Microprocessors &amp; Assembly Language</span>
-              <span class="teaching-other-term">Spring 2024</span>
-            </div>
-            <div class="teaching-other-item">
-              <span class="teaching-other-course">Differential Equations</span>
-              <span class="teaching-other-term">Spring 2023</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ─── FOOTER ────────────────────────────────────────────── -->
-  <footer id="footer" role="contentinfo">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="footer-dna-icon" aria-hidden="true"><i class="fas fa-dna"></i></span>
-        <div>
-          <p class="footer-name">Hasti KabirSamadi</p>
-          <p class="footer-tagline">Machine Learning &nbsp;·&nbsp; Computational Biology &nbsp;·&nbsp; Interpretable Models</p>
-          <p class="footer-tagline">AUT &nbsp;·&nbsp; Tehran, Iran</p>
-        </div>
-      </div>
-      <nav class="footer-links" aria-label="Footer links">
-        <a href="mailto:hastikabirsamadi@gmail.com" class="footer-link">
-          <i class="fas fa-envelope" aria-hidden="true"></i> Email
-        </a>
-        <a href="https://github.com/Hastikabirsamadi" class="footer-link" target="_blank" rel="noopener">
-          <i class="fab fa-github" aria-hidden="true"></i> GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/hasti-kabirsamadi-0779b7319" class="footer-link" target="_blank" rel="noopener">
-          <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
-        </a>
-        <a href="https://aut.ac.ir/" class="footer-link" target="_blank" rel="noopener">
-          <i class="fas fa-university" aria-hidden="true"></i> AUT
-        </a>
-        <a href="cv-bioinformatics.pdf" class="footer-link" target="_blank" rel="noopener">
-          <i class="fas fa-file-pdf" aria-hidden="true"></i> CV (Bioinformatics)
-        </a>
-        <a href="cv-cs.pdf" class="footer-link" target="_blank" rel="noopener">
-          <i class="fas fa-file-pdf" aria-hidden="true"></i> CV (Computer Science)
-        </a>
-        <a href="cv-ai.pdf" class="footer-link" target="_blank" rel="noopener">
-          <i class="fas fa-file-pdf" aria-hidden="true"></i> CV (AI)
-        </a>
-      </nav>
+    <span aria-hidden="true" style="flex:none;width:2px;height:22px;border-radius:2px;background:#E8E0FA;margin:0 2px"></span>
+    <div style="display:flex;align-items:center;gap:2px;overflow-x:auto;min-width:0;scrollbar-width:none">
+        <a class="p3" href="#about" style="padding:8px 13px;border-radius:999px;text-decoration:none;color:#221B3F;font-weight:700;font-size:15px;white-space:nowrap;transition:background .15s ease">About</a>
+        <a class="p3" href="#research" style="padding:8px 13px;border-radius:999px;text-decoration:none;color:#221B3F;font-weight:700;font-size:15px;white-space:nowrap;transition:background .15s ease">Research</a>
+        <a class="p3" href="#projects" style="padding:8px 13px;border-radius:999px;text-decoration:none;color:#221B3F;font-weight:700;font-size:15px;white-space:nowrap;transition:background .15s ease">Projects</a>
+        <a class="p3" href="#interests" style="padding:8px 13px;border-radius:999px;text-decoration:none;color:#221B3F;font-weight:700;font-size:15px;white-space:nowrap;transition:background .15s ease">Interests</a>
+        <a class="p3" href="#skills" style="padding:8px 13px;border-radius:999px;text-decoration:none;color:#221B3F;font-weight:700;font-size:15px;white-space:nowrap;transition:background .15s ease">Skills</a>
+        <a class="p3" href="#teaching" style="padding:8px 13px;border-radius:999px;text-decoration:none;color:#221B3F;font-weight:700;font-size:15px;white-space:nowrap;transition:background .15s ease">Teaching</a>
     </div>
-    <p class="footer-copy">© 2026 Hasti KabirSamadi</p>
-  </footer>
+    <a class="p4" href="#contact" style="flex:none;padding:8px 16px;border-radius:999px;text-decoration:none;color:#221B3F;background:#F4AFC8;border:2px solid #221B3F;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;white-space:nowrap;transition:transform .15s ease">Contact</a>
+  </div>
+</nav>
+<div aria-hidden="true" style="height:68px"></div>
 
-  <script src="assets/js/main.js"></script>
+<header id="top" style="position:relative;overflow-x:clip">
+  <div aria-hidden="true" style="position:absolute;left:24px;top:90px;width:clamp(0px,calc((100vw - 1160px) / 2 - 10px),64px);pointer-events:none;opacity:.55;z-index:0"><svg viewBox="0 0 60 200" style="width:100%;animation:floatB 8s ease-in-out infinite"><path d="M16 8H44M18 42H42M18 58H42M16 92H44M16 108H44M18 142H42M18 158H42M16 192H44" stroke="#F4AFC8" stroke-width="4" stroke-linecap="round"></path><path d="M12 0C12 25 48 25 48 50S12 75 12 100S48 125 48 150S12 175 12 200" fill="none" stroke="#9B7FD6" stroke-width="4.5" stroke-linecap="round"></path><path d="M48 0C48 25 12 25 12 50S48 75 48 100S12 125 12 150S48 175 48 200" fill="none" stroke="#8FA4EA" stroke-width="4.5" stroke-linecap="round"></path></svg></div>
+  <div style="position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:clamp(40px,7vw,88px) clamp(16px,4vw,40px) clamp(48px,7vw,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:22px;align-items:flex-start">
+      <span style="display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:2px solid #221B3F;border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700">
+        <span style="width:10px;height:10px;border-radius:50%;background:#E58FB2;border:2px solid #221B3F;flex:none"></span>
+        Final-year Computer Engineering · Amirkabir University of Technology
+      </span>
+      <h1 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(42px,7.4vw,78px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance">Hi, I'm <span style="color:#A8326A;background:linear-gradient(transparent 68%,#C9D3F7 68%,#C9D3F7 92%,transparent 92%)">Hasti KabirSamadi</span></h1>
+      <p style="margin:0;font-size:clamp(19px,2.2vw,23px);line-height:1.45;max-width:30ch;color:#3A3260;text-wrap:pretty">Machine learning, computational biology and interpretable models</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start">
+        <a class="p5 p6" href="#research" style="display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:12px 24px;border-radius:999px;background:#F4AFC8;color:#221B3F;border:2.5px solid #221B3F;box-shadow:4px 4px 0 #221B3F;text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;transition:transform .15s ease,box-shadow .15s ease">
+          See my work
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>
+        </a>
+        <div id="cv-wrap" style="position:relative">
+          <button class="p7 p6" type="button" id="cv-button" aria-haspopup="true" aria-expanded="false" aria-controls="cv-menu" style="display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:999px;background:#FFFFFF;color:#221B3F;border:2.5px solid #221B3F;box-shadow:4px 4px 0 #221B3F;font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg>
+            Download CV
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition:transform .2s ease;transform:none"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <ul id="cv-menu" hidden style="position:absolute;top:calc(100% + 12px);left:0;z-index:20;list-style:none;margin:0;padding:8px;min-width:250px;background:#FFFFFF;border:2.5px solid #221B3F;border-radius:18px;box-shadow:5px 5px 0 #221B3F;display:flex;flex-direction:column;gap:2px">
+              <li><a class="p3" href="cv-bioinformatics.pdf" download="" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:12px;text-decoration:none;color:#221B3F;font-weight:700">CV (Bioinformatics) <span aria-hidden="true" style="color:#E58FB2">↓</span></a></li>
+              <li><a class="p3" href="cv-cs.pdf" download="" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:12px;text-decoration:none;color:#221B3F;font-weight:700">CV (Computer Science) <span aria-hidden="true" style="color:#E58FB2">↓</span></a></li>
+              <li><a class="p3" href="cv-ai.pdf" download="" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:12px;text-decoration:none;color:#221B3F;font-weight:700">CV (AI) <span aria-hidden="true" style="color:#E58FB2">↓</span></a></li>
+            </ul>
+        </div>
+      </div>
+    </div>
 
+    <div style="position:relative;width:100%;max-width:470px;aspect-ratio:1/1;justify-self:center">
+      <div style="position:absolute;inset:6%;border-radius:46% 54% 50% 50% / 52% 46% 54% 48%;background:#FFFFFF;border:2.5px solid #221B3F"></div>
+      <div style="position:absolute;inset:14%;border-radius:50%;border:2.5px dashed #B9A6E6"></div>
+
+      <svg viewBox="0 0 60 60" aria-hidden="true" style="position:absolute;left:4%;top:12%;width:11%;animation:floatA 7s ease-in-out infinite"><circle cx="30" cy="30" r="25" fill="#C9D3F7" stroke="#221B3F" stroke-width="3"></circle><circle cx="34" cy="26" r="9" fill="#1434A4" stroke="#221B3F" stroke-width="3"></circle><circle cx="18" cy="38" r="3" fill="#FFFFFF"></circle></svg>
+      <svg viewBox="0 0 80 60" aria-hidden="true" style="position:absolute;right:4%;top:8%;width:13%;animation:floatB 9s ease-in-out infinite"><path d="M16 40 L40 18 L64 38" fill="none" stroke="#221B3F" stroke-width="4" stroke-linecap="round"></path><circle cx="16" cy="40" r="10" fill="#F4AFC8" stroke="#221B3F" stroke-width="3"></circle><circle cx="40" cy="18" r="12" fill="#E58FB2" stroke="#221B3F" stroke-width="3"></circle><circle cx="64" cy="38" r="9" fill="#FFD66B" stroke="#221B3F" stroke-width="3"></circle></svg>
+
+      <svg viewBox="0 0 300 272" role="img" aria-label="Cartoon mascot: a smiling young woman with a short, side-swept light-brown fringe and a pastel turtleneck, holding her laptop with a flying-car sticker, next to her fluffy white Persian cat with blue eyes" style="position:absolute;left:3%;top:9%;width:92%;overflow:visible">
+        <ellipse cx="156" cy="262" rx="124" ry="9" fill="#221B3F" opacity=".1"></ellipse>
+        <path d="M70 262 L76 194 Q80 168 110 162 L166 162 Q196 168 200 194 L206 262 Z" fill="#C3B2EE" stroke="#221B3F" stroke-width="4" stroke-linejoin="round"></path>
+        <path d="M86 180 Q72 204 88 226" fill="none" stroke="#221B3F" stroke-width="21" stroke-linecap="round"></path>
+        <path d="M86 180 Q72 204 88 226" fill="none" stroke="#C3B2EE" stroke-width="13" stroke-linecap="round"></path>
+        <path d="M190 180 Q204 204 188 226" fill="none" stroke="#221B3F" stroke-width="21" stroke-linecap="round"></path>
+        <path d="M190 180 Q204 204 188 226" fill="none" stroke="#C3B2EE" stroke-width="13" stroke-linecap="round"></path>
+
+        <circle cx="94" cy="107" r="9" fill="#F7D5BE" stroke="#221B3F" stroke-width="3.5"></circle>
+        <circle cx="182" cy="107" r="9" fill="#F7D5BE" stroke="#221B3F" stroke-width="3.5"></circle>
+        <rect x="126" y="128" width="24" height="22" fill="#F7D5BE" stroke="#221B3F" stroke-width="3.5"></rect>
+        <rect x="113" y="146" width="50" height="20" rx="10" fill="#C3B2EE" stroke="#221B3F" stroke-width="4"></rect>
+        <path d="M124 150V162M134 150V162M144 150V162M154 150V162" stroke="#A48FE0" stroke-width="2.2" stroke-linecap="round"></path>
+        <path d="M94 98 Q94 142 138 142 Q182 142 182 98 Q182 54 138 54 Q94 54 94 98Z" fill="#F7D5BE" stroke="#221B3F" stroke-width="4"></path>
+        <path d="M110 89 Q118 85 126 88" fill="none" stroke="#7E5333" stroke-width="3.2" stroke-linecap="round"></path>
+        <path d="M150 88 Q158 85 166 89" fill="none" stroke="#7E5333" stroke-width="3.2" stroke-linecap="round"></path>
+        <path d="M184 100 Q190 58 160 44 Q130 34 106 48 Q88 62 91 104 Q96 95 102 97 Q107 80 124 78 Q142 76 154 66 Q164 76 174 74 Q182 84 184 100Z" fill="#A8754C" stroke="#221B3F" stroke-width="4" stroke-linejoin="round"></path>
+
+        <path d="M112 60 Q128 59 141 70M148 47 Q162 53 168 65M100 74 Q104 67 113 64" fill="none" stroke="#7E5333" stroke-width="2.4" stroke-linecap="round" opacity=".75"></path>
+        <g style="transform-box:fill-box;transform-origin:center;animation:blink 5s infinite">
+          <ellipse cx="120" cy="104" rx="5.2" ry="7" fill="#221B3F"></ellipse>
+          <ellipse cx="156" cy="104" rx="5.2" ry="7" fill="#221B3F"></ellipse>
+          <circle cx="122" cy="101" r="1.9" fill="#FFFFFF"></circle>
+          <circle cx="158" cy="101" r="1.9" fill="#FFFFFF"></circle>
+        </g>
+        <path d="M115 100 l-4 -3 M161 100 l4 -3" stroke="#221B3F" stroke-width="2.5" stroke-linecap="round"></path>
+        <ellipse cx="107" cy="120" rx="8" ry="4.6" fill="#F4AFC8" opacity=".85"></ellipse>
+        <ellipse cx="169" cy="120" rx="8" ry="4.6" fill="#F4AFC8" opacity=".85"></ellipse>
+        <path d="M129 122 Q138 129 147 122" fill="none" stroke="#221B3F" stroke-width="3.6" stroke-linecap="round"></path>
+        <rect x="86" y="180" width="106" height="70" rx="9" fill="#DCE3FA" stroke="#221B3F" stroke-width="4"></rect>
+        <rect x="80" y="246" width="118" height="9" rx="4.5" fill="#B9C6F2" stroke="#221B3F" stroke-width="3.5"></rect>
+        <g transform="translate(111 199) rotate(-14) scale(.5)">
+          <rect x="-31" y="-21" width="62" height="42" rx="12" fill="#FFFFFF" stroke="#221B3F" stroke-width="2.5"></rect>
+          <rect x="-27" y="-17" width="54" height="34" rx="9" fill="#C9D3F7"></rect>
+          <circle cx="19" cy="-10" r="3.5" fill="#FFF3C4"></circle>
+          <path d="M-24 1 H-20 M-26 5 H-21" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+          <path d="M-18 7 Q-18 -1 -11 -1 L-7 -8 Q-5 -10 -1 -10 L8 -10 Q11 -10 13 -7 L16 -1 Q22 -1 22 6 L22 9 L-18 9Z" fill="#7FCFC9" stroke="#221B3F" stroke-width="2" stroke-linejoin="round"></path>
+          <path d="M-5 -7 L7 -7 L10 -1.5 L-8.5 -1.5Z" fill="#EEF2FD" stroke="#221B3F" stroke-width="1.4" stroke-linejoin="round"></path>
+          <circle cx="-2" cy="-3.6" r="2.5" fill="#D9692F"></circle>
+          <circle cx="5" cy="-3.6" r="2.5" fill="#3B2A2A"></circle>
+          <circle cx="-10" cy="9" r="3.4" fill="#221B3F"></circle>
+          <circle cx="15" cy="9" r="3.4" fill="#221B3F"></circle>
+        </g>
+        <circle cx="88" cy="226" r="10" fill="#F7D5BE" stroke="#221B3F" stroke-width="3.5"></circle>
+        <circle cx="190" cy="226" r="10" fill="#F7D5BE" stroke="#221B3F" stroke-width="3.5"></circle>
+        <path d="M278 252 Q304 226 280 200" fill="none" stroke="#221B3F" stroke-width="22" stroke-linecap="round"></path>
+        <path d="M278 252 Q304 226 280 200" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"></path>
+        <path d="M283 214 Q290 222 288 232" fill="none" stroke="#E6E1EF" stroke-width="2.5" stroke-linecap="round"></path>
+        <path d="M282.0 236.0Q286.9 242.2 279.6 245.9Q281.3 253.6 272.6 254.4Q270.9 262.3 262.2 260.0Q257.3 267.0 250.0 262.0Q242.7 267.0 237.8 260.0Q229.1 262.3 227.4 254.4Q218.7 253.6 220.4 245.9Q213.1 242.2 218.0 236.0Q213.1 229.8 220.4 226.1Q218.7 218.4 227.4 217.6Q229.1 209.7 237.8 212.0Q242.7 205.0 250.0 210.0Q257.3 205.0 262.2 212.0Q270.9 209.7 272.6 217.6Q281.3 218.4 279.6 226.1Q286.9 229.8 282.0 236.0Z" fill="#FFFFFF" stroke="#221B3F" stroke-width="3.6" stroke-linejoin="round"></path>
+        <path d="M236 226 Q242 232 238 240M262 226 Q256 232 260 240" fill="none" stroke="#E6E1EF" stroke-width="2.5" stroke-linecap="round"></path>
+        <ellipse cx="239" cy="261" rx="9" ry="5.5" fill="#FFFFFF" stroke="#221B3F" stroke-width="3"></ellipse>
+        <ellipse cx="261" cy="261" rx="9" ry="5.5" fill="#FFFFFF" stroke="#221B3F" stroke-width="3"></ellipse>
+        <path d="M224 196 Q224 174 230 170 Q240 178 244 182Z M276 196 Q276 174 270 170 Q260 178 256 182Z" fill="#FFFFFF" stroke="#221B3F" stroke-width="3.2" stroke-linejoin="round"></path><path d="M229 190 L230.5 176 L239 183Z M271 190 L269.5 176 L261 183Z" fill="#F8D3E3"></path>
+        <path d="M280.0 200.0Q284.7 205.1 278.2 208.2Q280.5 214.6 273.0 215.4Q272.6 222.4 265.0 220.8Q262.0 227.4 255.2 223.6Q250.0 229.2 244.8 223.6Q238.0 227.4 235.0 220.8Q227.4 222.4 227.0 215.4Q219.5 214.6 221.8 208.2Q215.3 205.1 220.0 200.0Q215.3 194.9 221.8 191.8Q219.5 185.4 227.0 184.6Q227.4 177.6 235.0 179.2Q238.0 172.6 244.8 176.4Q250.0 170.8 255.2 176.4Q262.0 172.6 265.0 179.2Q272.6 177.6 273.0 184.6Q280.5 185.4 278.2 191.8Q284.7 194.9 280.0 200.0Z" fill="#FFFFFF" stroke="#221B3F" stroke-width="3.5" stroke-linejoin="round"></path>
+ <g style="transform-box:fill-box;transform-origin:center;animation:blink 6s 2.3s infinite">
+ <circle cx="240" cy="200" r="6.8" fill="#8EC5F5" stroke="#221B3F" stroke-width="2.4"></circle>
+ <circle cx="260" cy="200" r="6.8" fill="#8EC5F5" stroke="#221B3F" stroke-width="2.4"></circle>
+ <ellipse cx="240" cy="200.5" rx="2.3" ry="4.2" fill="#221B3F"></ellipse>
+ <ellipse cx="260" cy="200.5" rx="2.3" ry="4.2" fill="#221B3F"></ellipse>
+ <circle cx="242" cy="197.5" r="1.8" fill="#FFFFFF"></circle>
+ <circle cx="262" cy="197.5" r="1.8" fill="#FFFFFF"></circle>
+ </g>
+ <path d="M233.5 196 l-3 -2.5 M266.5 196 l3 -2.5" stroke="#221B3F" stroke-width="2" stroke-linecap="round"></path>
+ <ellipse cx="232" cy="209" rx="4.5" ry="2.6" fill="#F8D3E3"></ellipse>
+ <ellipse cx="268" cy="209" rx="4.5" ry="2.6" fill="#F8D3E3"></ellipse>
+ <path d="M247 208 L253 208 L250 211Z" fill="#F4AFC8" stroke="#221B3F" stroke-width="1.4" stroke-linejoin="round"></path>
+ <path d="M245 213.5 Q247.5 216.5 250 212.5 Q252.5 216.5 255 213.5" fill="none" stroke="#221B3F" stroke-width="1.8" stroke-linecap="round"></path>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section id="about" aria-labelledby="about-h" style="position:relative;overflow-x:clip;padding:clamp(56px,8vw,96px) 0;border-top:2.5px solid #221B3F;background:#FFFFFF">
+  <div aria-hidden="true" style="position:absolute;right:24px;top:90px;width:clamp(0px,calc((100vw - 1160px) / 2 - 10px),64px);pointer-events:none;opacity:.55;z-index:0"><svg viewBox="0 0 90 50" style="width:100%;animation:floatA 13s ease-in-out infinite"><rect x="4" y="6" width="82" height="38" rx="19" fill="#FCE7F0" stroke="#221B3F" stroke-width="3"></rect><path d="M16 25Q22 12 28 25T40 25T52 25T64 25T76 25" fill="none" stroke="#E58FB2" stroke-width="3" stroke-linecap="round"></path></svg></div>
+  <div style="position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:40px">
+    <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#A8326A">01 · About</span>
+        <h2 id="about-h" style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(30px,4.4vw,44px);line-height:1.1">A little about me</h2>
+        <svg width="130" height="14" viewBox="0 0 130 14" aria-hidden="true"><path d="M3 9 Q18 2 33 8 T63 8 T93 8 T127 7" fill="none" stroke="#F4AFC8" stroke-width="5" stroke-linecap="round"></path></svg>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <p style="margin:0;font-size:clamp(18px,2vw,20px);line-height:1.65;text-wrap:pretty">I'm a final-year Computer Engineering student at Amirkabir University of Technology. I work on machine learning, especially on <strong style="color:#A8326A">what models actually learn and how to test it</strong>. Most of my work applies this to biology. In the long run, I want to use machine learning in drug discovery and cancer research.</p>
+        
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <span style="display:inline-flex;align-items:baseline;gap:8px;padding:8px 14px;border-radius:14px;background:#F0F3FD;border:2px solid #221B3F;font-size:15px"><strong style="font-family:'Fredoka',sans-serif;font-size:19px;color:#A8326A">17.39/20</strong> overall GPA</span>
+            <span style="display:inline-flex;align-items:baseline;gap:8px;padding:8px 14px;border-radius:14px;background:#F0F3FD;border:2px solid #221B3F;font-size:15px"><strong style="font-family:'Fredoka',sans-serif;font-size:19px;color:#A8326A">18.80/20</strong> last four semesters</span>
+            <span style="display:inline-flex;align-items:baseline;gap:8px;padding:8px 14px;border-radius:14px;background:#FCE7F0;border:2px solid #221B3F;font-size:15px"><strong style="font-family:'Fredoka',sans-serif;font-size:19px;color:#221B3F">71st</strong> of 145,000+ · national entrance exam, 2022</span>
+            <span style="display:inline-flex;align-items:baseline;gap:8px;padding:8px 14px;border-radius:14px;background:#FCE7F0;border:2px solid #221B3F;font-size:15px"><strong style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;color:#221B3F">8</strong> TA appointments</span>
+          </div>
+        
+      </div>
+    </div>
+
+    <div data-reveal="" role="img" aria-label="A road from Computer Engineering to Machine Learning to the long-term goal: drug discovery and cancer research" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0">
+      <div style="display:flex;flex-direction:column;gap:14px;padding-bottom:18px">
+        <div style="position:relative;height:30px;background:#3A335A;border-block:2.5px solid #221B3F;border-left:2.5px solid #221B3F;border-radius:16px 0 0 16px">
+          <div style="position:absolute;left:14px;right:0;top:50%;border-top:3px dashed #FFD66B"></div>
+          <div style="position:absolute;left:18px;top:50%;width:26px;height:26px;transform:translate(0,-50%);border-radius:50%;background:#C9D3F7;border:2.5px solid #221B3F"></div>
+        </div>
+        <div style="padding:0 18px 0 6px"><span style="font-size:14px;font-weight:700;color:#4A4268;text-transform:uppercase;letter-spacing:.06em">Where I started</span><div style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:23px;line-height:1.2">Computer Engineering</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;padding-bottom:18px">
+        <div style="position:relative;height:30px;background:#3A335A;border-block:2.5px solid #221B3F">
+          <div style="position:absolute;left:0;right:0;top:50%;border-top:3px dashed #FFD66B"></div>
+          <div style="position:absolute;left:18px;top:50%;width:26px;height:26px;transform:translate(0,-50%);border-radius:50%;background:#E58FB2;border:2.5px solid #221B3F"></div>
+        </div>
+        <div style="padding:0 18px 0 6px"><span style="font-size:14px;font-weight:700;color:#4A4268;text-transform:uppercase;letter-spacing:.06em">What I do now</span><div style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:23px;line-height:1.2">Machine Learning</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;padding-bottom:18px">
+        <div style="position:relative;height:30px;background:#3A335A;border-block:2.5px solid #221B3F;border-right:2.5px solid #221B3F;border-radius:0 16px 16px 0">
+          <div style="position:absolute;left:0;right:40px;top:50%;border-top:3px dashed #FFD66B"></div>
+          <svg width="34" height="46" viewBox="0 0 34 46" aria-hidden="true" style="position:absolute;left:14px;bottom:8px"><path d="M6 44 L6 4" stroke="#221B3F" stroke-width="4" stroke-linecap="round"></path><path d="M7 5 L30 11 L7 19 Z" fill="#F4AFC8" stroke="#221B3F" stroke-width="3" stroke-linejoin="round"></path></svg>
+        </div>
+        <div style="padding:0 18px 0 6px"><span style="font-size:14px;font-weight:700;color:#A8326A;text-transform:uppercase;letter-spacing:.06em">Long-term goal</span><div style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:23px;line-height:1.2">Drug discovery and cancer research</div></div>
+      </div>
+    </div>
+    <div data-reveal="" style="display:flex;flex-direction:column;gap:18px">
+      <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px">Education and honors</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px">
+        <article style="background:#FFFFFF;border:2.5px solid #221B3F;border-radius:24px;box-shadow:5px 5px 0 #221B3F;padding:24px;display:flex;flex-direction:column;gap:8px">
+          <span style="align-self:flex-start;padding:4px 12px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:14px">2022 – expected 2027</span>
+          <h4 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;line-height:1.25">B.Sc. in Computer Engineering</h4>
+          <p style="margin:0;color:#4A4268;font-size:15px;text-wrap:pretty">Amirkabir University of Technology (Tehran Polytechnic), Iran<br>GPA: 17.39/20 overall, 18.80/20 over the last four semesters</p>
+        </article>
+        <article style="background:#FFFFFF;border:2.5px solid #221B3F;border-radius:24px;box-shadow:5px 5px 0 #221B3F;padding:24px;display:flex;flex-direction:column;gap:8px">
+          <span style="align-self:flex-start;padding:4px 12px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:14px">2017 – 2022</span>
+          <h4 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;line-height:1.25">Farzanegan 2 High School</h4>
+          <p style="margin:0;color:#4A4268;font-size:15px;text-wrap:pretty">National Organization for Development of Exceptional Talents of Iran</p>
+        </article>
+        <article style="background:#FFFFFF;border:2.5px solid #221B3F;border-radius:24px;box-shadow:5px 5px 0 #221B3F;padding:24px;display:flex;flex-direction:column;gap:8px">
+          <span style="align-self:flex-start;padding:4px 12px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:14px">2022</span>
+          <h4 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;line-height:1.25">Ranked 71st nationwide</h4>
+          <p style="margin:0;color:#4A4268;font-size:15px;text-wrap:pretty">Iranian University Entrance Examination, among more than 145,000 participants</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research" aria-labelledby="research-h" style="position:relative;overflow-x:clip;padding:clamp(56px,8vw,96px) 0;border-top:2.5px solid #221B3F">
+  <div data-cat="" aria-hidden="true" style="position:absolute;bottom:calc(100% - 2px);right:9%;width:92px;z-index:3;pointer-events:none;line-height:0"><svg viewBox="0 0 112 58" style="width:100%;overflow:visible">
+<path d="M88 50 Q108 48 103 32" fill="none" stroke="#221B3F" stroke-width="10" stroke-linecap="round"></path><path d="M88 50 Q108 48 103 32" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"></path>
+<g style="transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.6s ease-in-out infinite"><ellipse cx="62" cy="40" rx="34" ry="16" fill="#FFFFFF" stroke="#221B3F" stroke-width="3"></ellipse><path d="M56 32 Q62 36 68 32 M74 34 Q80 38 86 35" fill="none" stroke="#E6E1EF" stroke-width="2" stroke-linecap="round"></path></g>
+<path d="M18 32 L16 18 L28 26Z" fill="#FFFFFF" stroke="#221B3F" stroke-width="2.5" stroke-linejoin="round"></path><path d="M36 26 L46 18 L44 32Z" fill="#FFFFFF" stroke="#221B3F" stroke-width="2.5" stroke-linejoin="round"></path>
+<circle cx="31" cy="40" r="15" fill="#FFFFFF" stroke="#221B3F" stroke-width="3"></circle>
+<path d="M19.5 29 L18.5 21.5 L25 26Z M38 27 L43.5 22.5 L42.5 30Z" fill="#F8D3E3"></path>
+<path d="M23 41 Q26 44 29 41 M33 41 Q36 44 39 41" fill="none" stroke="#221B3F" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M29.5 46 L32.5 46 L31 48Z" fill="#F4AFC8"></path>
+<ellipse cx="24" cy="49" rx="3.6" ry="2" fill="#F8D3E3"></ellipse>
+<ellipse cx="44" cy="54" rx="8" ry="4" fill="#FFFFFF" stroke="#221B3F" stroke-width="2.5"></ellipse>
+<text x="44" y="22" font-family="Fredoka,sans-serif" font-weight="600" font-size="13" fill="#9B7FD6" style="animation:zz 3s ease-out infinite">z</text>
+<text x="52" y="14" font-family="Fredoka,sans-serif" font-weight="600" font-size="10" fill="#B9A6E6" style="animation:zz 3s 1.5s ease-out infinite">z</text>
+</svg></div>
+  <div aria-hidden="true" style="position:absolute;left:24px;top:90px;width:clamp(0px,calc((100vw - 1160px) / 2 - 10px),64px);pointer-events:none;opacity:.55;z-index:0"><svg viewBox="0 0 60 200" style="width:100%;animation:floatA 9s ease-in-out infinite"><path d="M16 8H44M18 42H42M18 58H42M16 92H44M16 108H44M18 142H42M18 158H42M16 192H44" stroke="#F4AFC8" stroke-width="4" stroke-linecap="round"></path><path d="M12 0C12 25 48 25 48 50S12 75 12 100S48 125 48 150S12 175 12 200" fill="none" stroke="#9B7FD6" stroke-width="4.5" stroke-linecap="round"></path><path d="M48 0C48 25 12 25 12 50S48 75 48 100S12 125 12 150S48 175 48 200" fill="none" stroke="#8FA4EA" stroke-width="4.5" stroke-linecap="round"></path></svg></div>
+  <div style="position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:36px">
+    <div data-reveal="" style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#A8326A">02 · Research</span>
+      <h2 id="research-h" style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(30px,4.4vw,44px);line-height:1.1">Research and experience</h2>
+      <svg width="130" height="14" viewBox="0 0 130 14" aria-hidden="true"><path d="M3 9 Q18 2 33 8 T63 8 T93 8 T127 7" fill="none" stroke="#F4AFC8" stroke-width="5" stroke-linecap="round"></path></svg>
+    </div>
+
+    <ol style="list-style:none;margin:0;padding:0 0 0 clamp(22px,4vw,40px);border-left:3px dashed #E58FB2;display:flex;flex-direction:column;gap:44px">
+      <li data-reveal="" style="position:relative">
+        <span aria-hidden="true" style="position:absolute;left:calc(-1 * clamp(22px,4vw,40px) - 13px);top:26px;width:24px;height:24px;border-radius:50%;background:#E58FB2;border:3px solid #221B3F"></span>
+        <article style="background:#FFFFFF;border:2.5px solid #221B3F;border-radius:24px;box-shadow:5px 5px 0 #221B3F;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:flex-start">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(22px,2.6vw,27px);line-height:1.2">Research Assistant</h3>
+              <span style="font-weight:700;color:#4A4268">Amirkabir University of Technology · Supervisor: Dr. Fatemeh Zare-Mirakabad (Dept. of Mathematics &amp; Computer Science)</span>
+            </div>
+            <span style="padding:5px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;white-space:nowrap">2026 – present</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <h4 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;color:#A8326A">ERNIE-RNA: what did an RNA language model learn?</h4>
+            <p style="margin:0;max-width:68ch;text-wrap:pretty">I probe what ERNIE-RNA, a transformer trained with a base-pairing prior, learned about RNA structure by treating its attention heads as base-pair predictors.</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px">
+            <figure data-anim="rna" style="margin:0;background:#F0F3FD;border:2px solid #221B3F;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:center">
+              <svg viewBox="0 0 200 250" role="img" aria-label="Cartoon RNA hairpin: two strands of bases whose matching pairs connect" style="width:100%;max-width:210px">
+                <path d="M60 230 L60 92 Q60 30 100 30 Q140 30 140 92 L140 230" fill="none" stroke="#221B3F" stroke-width="10" stroke-linecap="round"></path>
+                <path d="M60 230 L60 92 Q60 30 100 30 Q140 30 140 92 L140 230" fill="none" stroke="#C9D3F7" stroke-width="5" stroke-linecap="round"></path>
+                <g stroke="#E58FB2" stroke-width="5" stroke-linecap="round" data-rna="" style="opacity:1;transition:opacity .4s ease">
+                  <line x1="72" y1="210" x2="128" y2="210" stroke-dasharray="56" style="stroke-dashoffset:0;transition:stroke-dashoffset .5s ease .1s"></line>
+                  <line x1="72" y1="184" x2="128" y2="184" stroke-dasharray="56" style="stroke-dashoffset:0;transition:stroke-dashoffset .5s ease .3s"></line>
+                  <line x1="72" y1="158" x2="128" y2="158" stroke-dasharray="56" style="stroke-dashoffset:0;transition:stroke-dashoffset .5s ease .5s"></line>
+                  <line x1="72" y1="132" x2="128" y2="132" stroke-dasharray="56" style="stroke-dashoffset:0;transition:stroke-dashoffset .5s ease .7s"></line>
+                  <line x1="72" y1="106" x2="128" y2="106" stroke-dasharray="56" style="stroke-dashoffset:0;transition:stroke-dashoffset .5s ease .9s"></line>
+                </g>
+                <g stroke="#221B3F" stroke-width="2.5" font-family="Fredoka, sans-serif" font-weight="600" font-size="13" text-anchor="middle">
+                  <circle cx="60" cy="210" r="12" fill="#FFD66B"></circle><circle cx="140" cy="210" r="12" fill="#F4AFC8"></circle>
+                  <circle cx="60" cy="184" r="12" fill="#FFD66B"></circle><circle cx="140" cy="184" r="12" fill="#F4AFC8"></circle>
+                  <circle cx="60" cy="158" r="12" fill="#C9D3F7"></circle><circle cx="140" cy="158" r="12" fill="#E8E0FA"></circle>
+                  <circle cx="60" cy="132" r="12" fill="#E8E0FA"></circle><circle cx="140" cy="132" r="12" fill="#C9D3F7"></circle>
+                  <circle cx="60" cy="106" r="12" fill="#FFD66B"></circle><circle cx="140" cy="106" r="12" fill="#F4AFC8"></circle>
+                  <circle cx="72" cy="50" r="11" fill="#FFFFFF"></circle><circle cx="100" cy="32" r="11" fill="#FFFFFF"></circle><circle cx="128" cy="50" r="11" fill="#FFFFFF"></circle>
+                </g>
+                <g fill="#221B3F" font-family="Fredoka, sans-serif" font-weight="600" font-size="13" text-anchor="middle">
+                  <text x="60" y="215">G</text><text x="140" y="215">C</text>
+                  <text x="60" y="189">G</text><text x="140" y="189">C</text>
+                  <text x="60" y="163">A</text><text x="140" y="163">U</text>
+                  <text x="60" y="137">U</text><text x="140" y="137">A</text>
+                  <text x="60" y="111">G</text><text x="140" y="111">C</text>
+                  <text x="72" y="55">A</text><text x="100" y="37">A</text><text x="128" y="55">U</text>
+                  <text x="60" y="246" font-size="11">5′</text><text x="140" y="246" font-size="11">3′</text>
+                </g>
+              </svg>
+              <figcaption style="font-size:15px;color:#4A4268;text-align:center">Matching bases pair up and fold the strand into a hairpin.</figcaption>
+            </figure>
+
+            <figure style="margin:0;background:#F0F3FD;border:2px solid #221B3F;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;gap:8px;align-items:stretch">
+                <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:700;color:#4A4268;text-align:center">Layer 1 → 12</span>
+                <div style="flex:1;display:flex;flex-direction:column;gap:6px;min-width:0">
+                  <span style="font-size:13px;font-weight:700;color:#4A4268">Head 1 → 12</span>
+                  <div tabindex="0" role="img" aria-label="Grid of 144 attention heads, 12 layers by 12 heads. Layer 11, head 6 is highlighted as the best base-pair predictor." id="head-grid" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;padding:6px;background:#FFFFFF;border:2px solid #221B3F;border-radius:12px;cursor:pointer;max-width:280px">
+                    <span title="Layer 1, head 1" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.06);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 1, head 2" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.12);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 1, head 3" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.18);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 1, head 4" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.25);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 1, head 5" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.31);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 1, head 6" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 1, head 7" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.09);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 1, head 8" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.15);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 1, head 9" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.21);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 1, head 10" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.28);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 1, head 11" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.34);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 1, head 12" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.06);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 2, head 1" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.28);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 2, head 2" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.09);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 2, head 3" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.25);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 2, head 4" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.06);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 2, head 5" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.21);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 2, head 6" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 2, head 7" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.18);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 2, head 8" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.34);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 2, head 9" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.15);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 2, head 10" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.31);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 2, head 11" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.12);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 2, head 12" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.28);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 3, head 1" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.15);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 3, head 2" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.06);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 3, head 3" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.31);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 3, head 4" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.21);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 3, head 5" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.12);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 3, head 6" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 3, head 7" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.28);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 3, head 8" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.18);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 3, head 9" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.09);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 3, head 10" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.34);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 3, head 11" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.25);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 3, head 12" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.15);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 4, head 1" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 4, head 2" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 4, head 3" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 4, head 4" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 4, head 5" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 4, head 6" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 4, head 7" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 4, head 8" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 4, head 9" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 4, head 10" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 4, head 11" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 4, head 12" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 5, head 1" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.25);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 5, head 2" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.34);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 5, head 3" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.09);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 5, head 4" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.18);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 5, head 5" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.28);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 5, head 6" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 5, head 7" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.12);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 5, head 8" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.21);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 5, head 9" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.31);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 5, head 10" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.06);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 5, head 11" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.15);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 5, head 12" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.25);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 6, head 1" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.12);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 6, head 2" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.31);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 6, head 3" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.15);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 6, head 4" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.34);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 6, head 5" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.18);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 6, head 6" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 6, head 7" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.21);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 6, head 8" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.06);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 6, head 9" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.25);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 6, head 10" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.09);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 6, head 11" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.28);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 6, head 12" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.12);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 7, head 1" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.34);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 7, head 2" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.28);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 7, head 3" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.21);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 7, head 4" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.15);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 7, head 5" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.09);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 7, head 6" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 7, head 7" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.31);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 7, head 8" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.25);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 7, head 9" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.18);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 7, head 10" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.12);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 7, head 11" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.06);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 7, head 12" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.34);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 8, head 1" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.21);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 8, head 2" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.25);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 8, head 3" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.28);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 8, head 4" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.31);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 8, head 5" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.34);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 8, head 6" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 8, head 7" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.06);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 8, head 8" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.09);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 8, head 9" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.12);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 8, head 10" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.15);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 8, head 11" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.18);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 8, head 12" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.21);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 9, head 1" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.09);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 9, head 2" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.21);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 9, head 3" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.34);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 9, head 4" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.12);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 9, head 5" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.25);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 9, head 6" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 9, head 7" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.15);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 9, head 8" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.28);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 9, head 9" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.06);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 9, head 10" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.18);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 9, head 11" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.31);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 9, head 12" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.09);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 10, head 1" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.31);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 10, head 2" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.18);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 10, head 3" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.06);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 10, head 4" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.28);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 10, head 5" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.15);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 10, head 6" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 10, head 7" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.25);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 10, head 8" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.12);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 10, head 9" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.34);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 10, head 10" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.21);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 10, head 11" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.09);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 10, head 12" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.31);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 11, head 1" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.18);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 11, head 2" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.15);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 11, head 3" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.12);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 11, head 4" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.09);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 11, head 5" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.06);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 11, head 6" data-best="" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,.6);position:relative;z-index:2;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 11, head 7" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.34);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 11, head 8" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.31);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 11, head 9" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.28);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 11, head 10" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.25);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 11, head 11" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.21);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 11, head 12" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.18);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 12, head 1" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.06);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 12, head 2" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.12);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 12, head 3" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.18);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 12, head 4" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.25);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 12, head 5" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.31);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 12, head 6" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.37);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 12, head 7" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.09);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 12, head 8" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.15);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 12, head 9" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.21);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 12, head 10" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.28);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 12, head 11" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.34);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span><span title="Layer 12, head 12" style="aspect-ratio:1/1;border-radius:4px;background:rgba(229,120,165,0.06);position:relative;z-index:0;transition:transform .25s ease,background .25s ease,box-shadow .25s ease"></span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center">
+                
+                  <svg width="46" height="46" viewBox="0 0 120 120" aria-hidden="true" style="flex:none"><ellipse cx="60" cy="68" rx="36" ry="34" fill="#F7D5BE" stroke="#221B3F" stroke-width="5"></ellipse><path d="M96 66 Q100 36 80 26 Q56 16 36 28 Q20 40 23 72 Q28 62 33 64 Q40 50 54 49 Q68 47 76 40 Q85 48 92 47 Q96 55 96 66Z" fill="#A8754C" stroke="#221B3F" stroke-width="5" stroke-linejoin="round"></path><ellipse cx="47" cy="72" rx="4.5" ry="6" fill="#221B3F"></ellipse><ellipse cx="73" cy="72" rx="4.5" ry="6" fill="#221B3F"></ellipse><ellipse cx="38" cy="84" rx="6" ry="4" fill="#F4AFC8"></ellipse><ellipse cx="82" cy="84" rx="6" ry="4" fill="#F4AFC8"></ellipse><g data-mouth="hot" style="display:none"><ellipse cx="60" cy="89" rx="6" ry="7" fill="#221B3F"></ellipse></g><g data-mouth="cold"><path d="M52 87 Q60 92 68 87" fill="none" stroke="#221B3F" stroke-width="4.5" stroke-linecap="round"></path></g></svg>
+                
+                <figcaption id="grid-caption" aria-live="polite" style="font-size:15px;line-height:1.45;color:#221B3F">Hover or tap the grid to find the best head.</figcaption>
+              </div>
+              <span style="font-size:13px;color:#4A4268">Illustration: cell shades are decorative, not real scores.</span>
+            </figure>
+          </div>
+
+          <ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px">
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>Built a labeled dataset of <strong>329 non-redundant RNA chains</strong> with family labels, starting from 3,543 BGSU representative PDB structures and filtering by resolution, length, chain continuity, gaps, modified nucleotides and sequence redundancy.</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>Validated the chains against Rfam, with ground-truth base pairs from FR3D annotations.</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>Scored all <strong>144 attention maps</strong>.</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>One head, <strong>layer 11, head 6</strong>, recovers canonical base pairs and beats every other head and layer, chance and the model's built-in pairing prior, with <strong>mean AUPRC 0.65</strong>.</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>Ran causal ablations on 104 chains with paired Wilcoxon tests: heads 2, 5 and 9 feed the base-pair head.</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>Switching off head 2 across all layers dropped AUPRC from <strong>0.65 to 0.49</strong> (−24%, worse on 99 of 104 chains).</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>The signal is spread across layers: single-layer effects added up to only a quarter of the all-layer effect, and only layer 10 was needed for canonical pairs.</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>Now extending the analysis to the model's embeddings.</span></li>
+          </ul>
+        </article>
+      </li>
+
+      <li data-reveal="" style="position:relative">
+        <span aria-hidden="true" style="position:absolute;left:calc(-1 * clamp(22px,4vw,40px) - 13px);top:26px;width:24px;height:24px;border-radius:50%;background:#8FA4EA;border:3px solid #221B3F"></span>
+        <article style="background:#FFFFFF;border:2.5px solid #221B3F;border-radius:24px;box-shadow:5px 5px 0 #221B3F;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:flex-start">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(22px,2.6vw,27px);line-height:1.2">Research Intern</h3>
+              <span style="font-weight:700;color:#4A4268">Iran Telecommunication Research Center (ITRC)</span>
+            </div>
+            <span style="padding:5px 14px;border-radius:999px;background:#C9D3F7;border:2px solid #221B3F;font-weight:700;font-size:15px;white-space:nowrap">Summer 2025</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:center">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <h4 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;color:#1434A4">Persian sentiment with XLM-RoBERTa</h4>
+              <p style="margin:0;text-wrap:pretty">I fine-tuned XLM-RoBERTa for 3-class Persian sentiment. The first model <strong>never predicted the neutral class</strong> (about 6% of its data), and accuracy hid that. Merging two datasets fixed it.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px">
+                <span style="display:inline-flex;align-items:baseline;gap:8px;padding:8px 14px;border-radius:14px;background:#F0F3FD;border:2px solid #221B3F;font-size:15px">Accuracy <strong style="font-family:'Fredoka',sans-serif;font-size:19px">64% → 81%</strong></span>
+                <span style="display:inline-flex;align-items:baseline;gap:8px;padding:8px 14px;border-radius:14px;background:#F0F3FD;border:2px solid #221B3F;font-size:15px">Macro F1 <strong style="font-family:'Fredoka',sans-serif;font-size:19px">0.40 → 0.73</strong></span>
+              </div>
+              <span style="font-size:15px;color:#4A4268">Measured on a test set cleaned of training overlap.</span>
+            </div>
+            <figure data-anim="chat" style="margin:0;background:#F0F3FD;border:2px solid #221B3F;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px">
+              <span style="align-self:flex-start;padding:3px 12px;border-radius:999px;background:#FFFFFF;border:2px solid #221B3F;font-size:14px;font-weight:700" id="chat-label">After merging two datasets</span>
+              <div dir="rtl" style="display:flex;flex-direction:column;gap:10px;font-family:'Vazirmatn',sans-serif">
+                <div style="align-self:flex-start;display:flex;align-items:center;gap:10px;padding:10px 18px;background:#C9D3F7;border:2.5px solid #221B3F;border-radius:22px 22px 6px 22px;font-weight:700;font-size:18px">مثبت <span dir="ltr" style="font-family:'Atkinson Hyperlegible',sans-serif;font-weight:400;font-size:14px;color:#221B3F">positive</span></div>
+                <div style="align-self:flex-start;display:flex;align-items:center;gap:10px;padding:10px 18px;background:#FCE7F0;border:2.5px solid #221B3F;border-radius:22px 22px 6px 22px;font-weight:700;font-size:18px;margin-inline-start:28px">منفی <span dir="ltr" style="font-family:'Atkinson Hyperlegible',sans-serif;font-weight:400;font-size:14px;color:#221B3F">negative</span></div>
+                <div style="position:relative;align-self:flex-start;margin-inline-start:12px">
+                  <div aria-hidden="true" style="position:absolute;inset:0;border:2.5px dashed #E58FB2;border-radius:22px 22px 6px 22px"></div>
+                  <div style="display:flex;align-items:center;gap:10px;padding:10px 18px;background:#FFF3C4;border:2.5px solid #221B3F;border-radius:22px 22px 6px 22px;font-weight:700;font-size:18px;opacity:1;transform:scale(1);transition:opacity .5s ease,transform .5s cubic-bezier(.3,1.6,.5,1)" data-neutral="">خنثی <span dir="ltr" style="font-family:'Atkinson Hyperlegible',sans-serif;font-weight:400;font-size:14px;color:#221B3F">neutral</span></div>
+                </div>
+              </div>
+              <figcaption style="font-size:15px;color:#4A4268">The neutral bubble was missing until the datasets were merged.</figcaption>
+            </figure>
+          </div>
+          <ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px">
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>Compared multilingual transformer models and selected XLM-RoBERTa as the base model.</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>Cleaned and unified Persian text data from Twitter and Telegram.</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>Fine-tuned it on Persian social media text over three training rounds, using PyTorch and Hugging Face Transformers.</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>Merged two datasets with different label schemes into a <strong>13,947-example</strong> corpus.</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>Extended the approach to Telegram comments: <strong>73% accuracy and 0.69 macro F1</strong> on 2,387 test examples.</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>Conducted error analysis and documented results.</span></li>
+          </ul>
+          <a class="p8" href="https://github.com/Hastikabirsamadi/XLM-RoBERTa_finetune_sentiment_analysis_persian" target="_blank" rel="noopener" aria-label="Persian sentiment code on GitHub" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#F8D3E3;border:2px solid #221B3F;color:#221B3F;text-decoration:none;font-weight:700;font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"></path></svg>Code on GitHub</a>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="projects" aria-labelledby="projects-h" style="position:relative;overflow-x:clip;padding:clamp(56px,8vw,96px) 0;border-top:2.5px solid #221B3F;background:#FFFFFF">
+  <div data-cat="" aria-hidden="true" style="position:absolute;bottom:calc(100% - 2px);left:6%;width:108px;z-index:3;pointer-events:none;line-height:0"><svg viewBox="0 0 132 62" style="width:100%;overflow:visible">
+<path d="M16 44 Q2 34 10 16" fill="none" stroke="#221B3F" stroke-width="10" stroke-linecap="round"></path><path d="M16 44 Q2 34 10 16" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"></path>
+<ellipse cx="40" cy="45" rx="27" ry="13" fill="#FFFFFF" stroke="#221B3F" stroke-width="3"></ellipse>
+<ellipse cx="24" cy="57" rx="7" ry="3.6" fill="#FFFFFF" stroke="#221B3F" stroke-width="2.5"></ellipse>
+<g style="transform-box:fill-box;transform-origin:0% 50%;animation:swipe 2.4s ease-in-out infinite"><path d="M62 52 L82 54" fill="none" stroke="#221B3F" stroke-width="9" stroke-linecap="round"></path><path d="M62 52 L82 54" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path></g>
+<path d="M56 28 L55 14 L65 22Z" fill="#FFFFFF" stroke="#221B3F" stroke-width="2.5" stroke-linejoin="round"></path><path d="M71 22 L81 15 L79 29Z" fill="#FFFFFF" stroke="#221B3F" stroke-width="2.5" stroke-linejoin="round"></path>
+<circle cx="67" cy="36" r="14" fill="#FFFFFF" stroke="#221B3F" stroke-width="3"></circle>
+<path d="M57 25 L56.5 18 L62 22Z M74 22 L78.5 18.5 L77.5 26Z" fill="#F8D3E3"></path>
+<circle cx="62" cy="35" r="3.8" fill="#8EC5F5" stroke="#221B3F" stroke-width="1.6"></circle><circle cx="73" cy="35" r="3.8" fill="#8EC5F5" stroke="#221B3F" stroke-width="1.6"></circle>
+<ellipse cx="62.6" cy="35.4" rx="1.3" ry="2.6" fill="#221B3F"></ellipse><ellipse cx="73.6" cy="35.4" rx="1.3" ry="2.6" fill="#221B3F"></ellipse>
+<path d="M66 41 L69 41 L67.5 43Z" fill="#F4AFC8"></path>
+<g style="transform-box:fill-box;transform-origin:center;animation:roll 2.4s ease-in-out infinite"><circle cx="104" cy="50" r="10" fill="#F4AFC8" stroke="#221B3F" stroke-width="2.5"></circle><path d="M96 46 Q104 41 112 47 M95 52 Q104 47 113 53 M100 41 Q108 50 102 59" fill="none" stroke="#A8326A" stroke-width="1.5" stroke-linecap="round"></path></g>
+<path d="M114 52 Q122 58 130 55" fill="none" stroke="#E58FB2" stroke-width="2" stroke-linecap="round"></path>
+</svg></div>
+  <div aria-hidden="true" style="position:absolute;right:24px;top:90px;width:clamp(0px,calc((100vw - 1160px) / 2 - 10px),64px);pointer-events:none;opacity:.55;z-index:0"><svg viewBox="0 0 60 200" style="width:100%;animation:floatB 11s ease-in-out infinite"><path d="M16 8H44M18 42H42M18 58H42M16 92H44M16 108H44M18 142H42M18 158H42M16 192H44" stroke="#F4AFC8" stroke-width="4" stroke-linecap="round"></path><path d="M12 0C12 25 48 25 48 50S12 75 12 100S48 125 48 150S12 175 12 200" fill="none" stroke="#9B7FD6" stroke-width="4.5" stroke-linecap="round"></path><path d="M48 0C48 25 12 25 12 50S48 75 48 100S12 125 12 150S48 175 48 200" fill="none" stroke="#8FA4EA" stroke-width="4.5" stroke-linecap="round"></path></svg></div>
+  <div style="position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:36px">
+    <div data-reveal="" style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#A8326A">03 · Projects</span>
+      <h2 id="projects-h" style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(30px,4.4vw,44px);line-height:1.1">Things I've built</h2>
+      <svg width="130" height="14" viewBox="0 0 130 14" aria-hidden="true"><path d="M3 9 Q18 2 33 8 T63 8 T93 8 T127 7" fill="none" stroke="#F4AFC8" stroke-width="5" stroke-linecap="round"></path></svg>
+    </div>
+
+    <article class="p9" data-reveal="" style="background:#F0F3FD;border:2.5px solid #221B3F;border-radius:24px;box-shadow:5px 5px 0 #221B3F;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;align-items:center;transition:transform .2s ease,box-shadow .2s ease">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span style="align-self:flex-start;padding:4px 12px;border-radius:999px;background:#F8D3E3;border:2px solid #221B3F;font-weight:700;font-size:14px">2026 · Independent project</span>
+        <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(24px,3vw,30px);line-height:1.15">expiMap on cutaneous T-cell lymphoma</h3>
+        <p style="margin:0;text-wrap:pretty">I applied expiMap, an interpretable variational autoencoder whose latent units correspond to biological pathways, to <strong>47,325 blood cells from 48 cutaneous T-cell lymphoma donors</strong>, mapping them onto a healthy reference atlas. 90% of malignant cells were placed on CD4+ T cells (median confidence 0.93), stable across seeds.</p>
+        <p style="margin:0;text-wrap:pretty">About <strong>70% of its pathway units had collapsed</strong>: only 65 to 68 of about 245 carried information (KL about 0.000002 vs 0.1 to 3). Using only the living pathways raised cross-seed agreement from <strong>0.03–0.06 to 0.89</strong>.</p>
+        <p style="margin:0;text-wrap:pretty">On living pathways, cancer effects became reproducible, with 4 pathways consistent across all seeds (0.4 expected by chance), including NLR signalling.</p>
+        <p style="margin:0;text-wrap:pretty">I added an <code style="font-family:ui-monospace,Menlo,monospace;font-size:15px;background:#FFFFFF;border:2px solid #221B3F;border-radius:8px;padding:1px 7px">alive_terms</code> method in my fork of scArches to detect collapsed units.</p>
+        <a class="p8" href="https://github.com/Hastikabirsamadi/scArches-expiMap-cancer-pathways" target="_blank" rel="noopener" aria-label="expiMap project code on GitHub" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#F8D3E3;border:2px solid #221B3F;color:#221B3F;text-decoration:none;font-weight:700;font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"></path></svg>Code on GitHub</a>
+      </div>
+      <figure data-anim="lamps" style="margin:0;background:#FFFFFF;border:2px solid #221B3F;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:16px">
+        <div aria-hidden="true" style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap">
+          <svg width="74" height="64" viewBox="0 0 74 64" style="animation:floatA 7s ease-in-out infinite"><path d="M10 34 Q6 8 34 6 Q66 4 66 32 Q68 58 38 58 Q12 60 10 34Z" fill="#E8E0FA" stroke="#221B3F" stroke-width="3"></path><circle cx="38" cy="30" r="11" fill="#E58FB2" stroke="#221B3F" stroke-width="3"></circle><circle cx="20" cy="44" r="3" fill="#E58FB2"></circle></svg>
+          <svg width="64" height="60" viewBox="0 0 64 60" style="animation:floatB 8s ease-in-out infinite"><circle cx="32" cy="30" r="26" fill="#C9D3F7" stroke="#221B3F" stroke-width="3"></circle><circle cx="28" cy="28" r="10" fill="#1434A4" stroke="#221B3F" stroke-width="3"></circle><circle cx="44" cy="40" r="3" fill="#1434A4"></circle></svg>
+          <svg width="70" height="62" viewBox="0 0 70 62" style="animation:floatA 9s ease-in-out infinite"><path d="M8 30 Q10 6 36 6 Q62 8 62 30 Q64 56 34 56 Q6 56 8 30Z" fill="#FCE7F0" stroke="#221B3F" stroke-width="3"></path><circle cx="32" cy="30" r="10" fill="#F4AFC8" stroke="#221B3F" stroke-width="3"></circle></svg>
+        </div>
+        <div role="img" aria-label="Twenty lamps stand for pathway units. When the section appears, most go dark: about 70 percent of units had collapsed, and only a few stay lit." style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px 6px;padding:14px;background:#2E2752;border:2.5px solid #221B3F;border-radius:14px">
+          <span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="0" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#4A4170;box-shadow:none;transition:background .35s ease 0ms,box-shadow .35s ease 0ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="1" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#FFD66B;box-shadow:0 0 12px rgba(255,214,107,.85);transition:background .35s ease 60ms,box-shadow .35s ease 60ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="0" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#4A4170;box-shadow:none;transition:background .35s ease 120ms,box-shadow .35s ease 120ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="0" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#4A4170;box-shadow:none;transition:background .35s ease 180ms,box-shadow .35s ease 180ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="0" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#4A4170;box-shadow:none;transition:background .35s ease 240ms,box-shadow .35s ease 240ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="1" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#FFD66B;box-shadow:0 0 12px rgba(255,214,107,.85);transition:background .35s ease 300ms,box-shadow .35s ease 300ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="0" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#4A4170;box-shadow:none;transition:background .35s ease 360ms,box-shadow .35s ease 360ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="0" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#4A4170;box-shadow:none;transition:background .35s ease 420ms,box-shadow .35s ease 420ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="1" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#FFD66B;box-shadow:0 0 12px rgba(255,214,107,.85);transition:background .35s ease 480ms,box-shadow .35s ease 480ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="0" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#4A4170;box-shadow:none;transition:background .35s ease 540ms,box-shadow .35s ease 540ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="0" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#4A4170;box-shadow:none;transition:background .35s ease 600ms,box-shadow .35s ease 600ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="0" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#4A4170;box-shadow:none;transition:background .35s ease 660ms,box-shadow .35s ease 660ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="1" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#FFD66B;box-shadow:0 0 12px rgba(255,214,107,.85);transition:background .35s ease 720ms,box-shadow .35s ease 720ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="0" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#4A4170;box-shadow:none;transition:background .35s ease 780ms,box-shadow .35s ease 780ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="0" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#4A4170;box-shadow:none;transition:background .35s ease 840ms,box-shadow .35s ease 840ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="1" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#FFD66B;box-shadow:0 0 12px rgba(255,214,107,.85);transition:background .35s ease 900ms,box-shadow .35s ease 900ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="0" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#4A4170;box-shadow:none;transition:background .35s ease 960ms,box-shadow .35s ease 960ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="0" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#4A4170;box-shadow:none;transition:background .35s ease 1020ms,box-shadow .35s ease 1020ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="1" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#FFD66B;box-shadow:0 0 12px rgba(255,214,107,.85);transition:background .35s ease 1080ms,box-shadow .35s ease 1080ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span><span style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <span data-lamp="0" style="width:100%;max-width:24px;aspect-ratio:1/1;border-radius:50%;border:2.5px solid #110D24;background:#4A4170;box-shadow:none;transition:background .35s ease 1140ms,box-shadow .35s ease 1140ms"></span>
+              <span style="width:9px;height:6px;border-radius:0 0 3px 3px;background:#8F86B8"></span>
+            </span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          
+            <svg width="46" height="46" viewBox="0 0 120 120" aria-hidden="true" style="flex:none"><ellipse cx="60" cy="68" rx="36" ry="34" fill="#F7D5BE" stroke="#221B3F" stroke-width="5"></ellipse><path d="M96 66 Q100 36 80 26 Q56 16 36 28 Q20 40 23 72 Q28 62 33 64 Q40 50 54 49 Q68 47 76 40 Q85 48 92 47 Q96 55 96 66Z" fill="#A8754C" stroke="#221B3F" stroke-width="5" stroke-linejoin="round"></path><path d="M40 68 L54 70" stroke="#221B3F" stroke-width="4.5" stroke-linecap="round"></path><ellipse cx="73" cy="72" rx="4.5" ry="6" fill="#221B3F"></ellipse><path d="M52 89 L68 86" fill="none" stroke="#221B3F" stroke-width="4.5" stroke-linecap="round"></path></svg>
+          
+          <figcaption style="font-size:15px;line-height:1.45">Each lamp is a pathway unit. About 70% had gone dark, so I kept only the lit ones.</figcaption>
+        </div>
+      </figure>
+    </article>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px">
+      <article class="p9" data-reveal="" style="background:#FFFFFF;border:2.5px solid #221B3F;border-radius:24px;box-shadow:5px 5px 0 #221B3F;padding:24px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;transition:transform .2s ease,box-shadow .2s ease">
+        <div data-anim="phone" role="img" aria-label="Phone illustration showing a music player with a progress bar" style="flex:none;width:96px;height:172px;border:3px solid #221B3F;border-radius:20px;background:#221B3F;padding:8px 6px;display:flex">
+          <div style="flex:1;border-radius:14px;background:#F0F3FD;padding:10px 8px;display:flex;flex-direction:column;gap:8px;align-items:center">
+            <div style="width:100%;aspect-ratio:1/1;border-radius:10px;background:#E58FB2;border:2px solid #221B3F;display:grid;place-items:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></div>
+            <div style="width:100%;height:6px;border-radius:3px;background:#C9D3F7;overflow:hidden"><div data-progress="" style="height:100%;width:64%;background:#1434A4;border-radius:3px;transition:width 2.4s ease"></div></div>
+            <div style="display:flex;gap:6px;align-items:center"><span style="width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:7px solid #221B3F"></span><span style="width:24px;height:24px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F;display:grid;place-items:center"><span style="width:0;height:0;margin-left:2px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid #221B3F"></span></span><span style="width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid #221B3F"></span></div>
+          </div>
+        </div>
+        <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:10px">
+          <span style="align-self:flex-start;padding:4px 12px;border-radius:999px;background:#C9D3F7;border:2px solid #221B3F;font-weight:700;font-size:14px">July 2026 · Team of 3</span>
+          <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:24px">Hipka</h3>
+          <p style="margin:0;text-wrap:pretty">An Android music streaming app in Kotlin and Jetpack Compose, a university mobile programming project. My part: audio playback with Media3 ExoPlayer (background playback, queues, stream caching), the Now Playing screen with a sleep timer, playback speed and fade transitions, and premium-only offline downloads with WorkManager, including automatic retries and progress notifications.</p>
+          <a class="p8" href="https://github.com/Parand1khalili/Hipka_Music" target="_blank" rel="noopener" aria-label="Hipka code on GitHub" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#F8D3E3;border:2px solid #221B3F;color:#221B3F;text-decoration:none;font-weight:700;font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"></path></svg>Code on GitHub</a>
+        </div>
+      </article>
+
+      <article class="p9" data-reveal="" style="background:#FFFFFF;border:2.5px solid #221B3F;border-radius:24px;box-shadow:5px 5px 0 #221B3F;padding:24px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;transition:transform .2s ease,box-shadow .2s ease">
+        <div data-anim="paper" role="img" aria-label="Exam paper illustration with a score stamp" style="flex:none;position:relative;width:110px;height:140px;margin-top:10px;background:#FFFFFF;border:2.5px solid #221B3F;border-radius:10px;transform:rotate(-4deg);box-shadow:4px 4px 0 #E8E0FA;padding:12px 10px;display:flex;flex-direction:column;gap:7px">
+          <span style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:12px">TOEFL Writing</span>
+          <span style="height:4px;border-radius:2px;background:#C9D3F7"></span>
+          <span style="height:4px;border-radius:2px;background:#C9D3F7;width:86%"></span>
+          <span style="height:4px;border-radius:2px;background:#C9D3F7"></span>
+          <span style="height:4px;border-radius:2px;background:#C9D3F7;width:70%"></span>
+          <span style="height:4px;border-radius:2px;background:#C9D3F7;width:90%"></span>
+          <span data-stamp="" style="position:absolute;right:-16px;bottom:-12px;width:62px;height:62px;border-radius:50%;border:3px solid #A8326A;background:#FFF3C4;display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:#A8326A;transform:rotate(-12deg) scale(1);opacity:1;transition:transform .45s cubic-bezier(.3,1.6,.5,1) .3s,opacity .2s ease .3s">__/30</span>
+        </div>
+        <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:10px">
+          <span style="align-self:flex-start;padding:4px 12px;border-radius:999px;background:#FCE7F0;border:2px solid #221B3F;font-weight:700;font-size:14px">Nov 2024 – Jan 2025 · Team of 4</span>
+          <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:24px">TOEFL Writing Practice Web App</h3>
+          <p style="margin:0;text-wrap:pretty">Built for the Software Engineering course: a Django backend and MySQL database for a TOEFL writing practice service that is part of a class-wide English-learning platform. I implemented sign-up, login and an exam flow that selects random questions, scores answers and stores the results.</p>
+          <a class="p8" href="https://github.com/Hastikabirsamadi/Software-Engineering-1403-01_G1" target="_blank" rel="noopener" aria-label="TOEFL app code on GitHub" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#F8D3E3;border:2px solid #221B3F;color:#221B3F;text-decoration:none;font-weight:700;font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"></path></svg>Code on GitHub</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="interests" aria-labelledby="interests-h" style="position:relative;overflow-x:clip;padding:clamp(56px,8vw,96px) 0;border-top:2.5px solid #221B3F">
+  <div aria-hidden="true" style="position:absolute;left:24px;top:90px;width:clamp(0px,calc((100vw - 1160px) / 2 - 10px),64px);pointer-events:none;opacity:.55;z-index:0"><svg viewBox="0 0 110 70" style="width:100%;animation:floatB 8s ease-in-out infinite"><path d="M6 50C16 10 30 10 34 35S52 60 56 35S74 10 78 35S96 60 104 30" fill="none" stroke="#221B3F" stroke-width="13" stroke-linecap="round"></path><path d="M6 50C16 10 30 10 34 35S52 60 56 35S74 10 78 35S96 60 104 30" fill="none" stroke="#F8D3E3" stroke-width="7.5" stroke-linecap="round"></path></svg></div>
+  <div style="position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:36px">
+    <div data-reveal="" style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#A8326A">04 · Interests</span>
+      <h2 id="interests-h" style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(30px,4.4vw,44px);line-height:1.1">What I find interesting</h2>
+      <svg width="130" height="14" viewBox="0 0 130 14" aria-hidden="true"><path d="M3 9 Q18 2 33 8 T63 8 T93 8 T127 7" fill="none" stroke="#F4AFC8" stroke-width="5" stroke-linecap="round"></path></svg>
+    </div>
+    <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px">
+      <article class="p10" style="background:#FFFFFF;border:2.5px solid #221B3F;border-radius:24px;box-shadow:5px 5px 0 #221B3F;padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .2s ease,box-shadow .2s ease">
+        <span aria-hidden="true" style="width:56px;height:56px;border-radius:18px;background:#E8E0FA;border:2.5px solid #221B3F;display:grid;place-items:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#221B3F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"></path></svg></span>
+        <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px">What models learn</h3>
+        <p style="margin:0;text-wrap:pretty">Looking inside a trained model, at its attention heads or latent units, to check what it really picked up.</p>
+      </article>
+      <article class="p11" style="background:#FFFFFF;border:2.5px solid #221B3F;border-radius:24px;box-shadow:5px 5px 0 #221B3F;padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .2s ease,box-shadow .2s ease">
+        <span aria-hidden="true" style="width:56px;height:56px;border-radius:18px;background:#FCE7F0;border:2.5px solid #221B3F;display:grid;place-items:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#221B3F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg></span>
+        <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px">Finding what a metric hides</h3>
+        <p style="margin:0;text-wrap:pretty">A single number can look fine while a whole class goes missing. I like digging past the headline score.</p>
+      </article>
+      <article class="p10" style="background:#FFFFFF;border:2.5px solid #221B3F;border-radius:24px;box-shadow:5px 5px 0 #221B3F;padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .2s ease,box-shadow .2s ease">
+        <span aria-hidden="true" style="width:56px;height:56px;border-radius:18px;background:#C9D3F7;border:2.5px solid #221B3F;display:grid;place-items:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#221B3F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 6 10 6 10 12s-10 3-10 6M17 3c0 6-10 6-10 12M9 7h6M9 17h6"></path></svg></span>
+        <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px">Machine learning for biology</h3>
+        <p style="margin:0;text-wrap:pretty">RNA structure and single-cell data give models real questions, with real biology to check the answers against. That includes transformer language models for biological sequences such as RNA.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills" aria-labelledby="skills-h" style="position:relative;overflow-x:clip;padding:clamp(56px,8vw,96px) 0;border-top:2.5px solid #221B3F;background:#FFFFFF">
+  <div data-cat="" aria-hidden="true" style="position:absolute;bottom:calc(100% - 2px);right:12%;width:48px;z-index:3;pointer-events:none;line-height:0"><svg viewBox="0 0 72 82" style="width:100%;overflow:visible">
+<path d="M50 78 Q70 70 62 50" fill="none" stroke="#221B3F" stroke-width="10" stroke-linecap="round"></path><path d="M50 78 Q70 70 62 50" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"></path>
+<path d="M17 79 Q13 52 25 42 L47 42 Q59 52 55 79 Z" fill="#FFFFFF" stroke="#221B3F" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M30 54 L29 70 M42 54 L43 70" stroke="#E6E1EF" stroke-width="2" stroke-linecap="round"></path>
+<ellipse cx="28" cy="79" rx="6.5" ry="3.6" fill="#FFFFFF" stroke="#221B3F" stroke-width="2.5"></ellipse>
+<g style="transform-origin:36px 42px;animation:lick 1.6s ease-in-out infinite">
+<path d="M21 24 L19 9 L31 17Z" fill="#FFFFFF" stroke="#221B3F" stroke-width="2.5" stroke-linejoin="round"></path><path d="M43 17 L55 9 L52 24Z" fill="#FFFFFF" stroke="#221B3F" stroke-width="2.5" stroke-linejoin="round"></path>
+<circle cx="36" cy="28" r="15" fill="#FFFFFF" stroke="#221B3F" stroke-width="3"></circle>
+<path d="M22 20 L21 13 L27 17Z M47 17 L52 13 L50 20Z" fill="#F8D3E3"></path>
+<path d="M28 27 Q31 24 34 27 M39 27 Q42 24 45 27" fill="none" stroke="#221B3F" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M35 32 L38 32 L36.5 34Z" fill="#F4AFC8"></path>
+<ellipse cx="40" cy="38" rx="2.6" ry="3.2" fill="#F4AFC8" stroke="#221B3F" stroke-width="1.3"></ellipse>
+</g>
+<g style="animation:pawbob 1.6s ease-in-out infinite"><path d="M48 62 Q50 50 44 41" fill="none" stroke="#221B3F" stroke-width="10" stroke-linecap="round"></path><path d="M48 62 Q50 50 44 41" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"></path></g>
+<ellipse cx="44" cy="79" rx="6.5" ry="3.6" fill="#FFFFFF" stroke="#221B3F" stroke-width="2.5"></ellipse>
+</svg></div>
+  <div aria-hidden="true" style="position:absolute;right:24px;top:90px;width:clamp(0px,calc((100vw - 1160px) / 2 - 10px),64px);pointer-events:none;opacity:.55;z-index:0"><svg viewBox="0 0 60 60" style="width:100%;animation:floatB 11s ease-in-out infinite"><path d="M30 6L51 18V42L30 54L9 42V18Z" fill="#FFFFFF" stroke="#221B3F" stroke-width="3" stroke-linejoin="round"></path><circle cx="30" cy="30" r="11" fill="none" stroke="#9B7FD6" stroke-width="3"></circle></svg></div>
+  <div style="position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:36px">
+    <div data-reveal="" style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#A8326A">05 · Courses and skills</span>
+      <h2 id="skills-h" style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(30px,4.4vw,44px);line-height:1.1">My toolbox</h2>
+      <svg width="130" height="14" viewBox="0 0 130 14" aria-hidden="true"><path d="M3 9 Q18 2 33 8 T63 8 T93 8 T127 7" fill="none" stroke="#F4AFC8" stroke-width="5" stroke-linecap="round"></path></svg>
+    </div>
+    <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:start">
+      <div style="background:#F0F3FD;border:2.5px solid #221B3F;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px">
+        <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px">Related courses and workshops</h3>
+        <div style="background:#FFFFFF;border:2px solid #221B3F;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px">
+          <strong>Hacking Cancer’s Source Code with NGS Workshop</strong>
+          <span style="color:#4A4268;font-size:15px">School of Biological Sciences, Institute for Research in Fundamental Sciences (IPM) · 2026</span>
+        </div>
+        <div style="background:#FFFFFF;border:2px solid #221B3F;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px">
+          <strong>Single-cell RNA-seq Workshop</strong>
+          <span style="color:#4A4268;font-size:15px">Institute for Research in Fundamental Sciences (IPM) · 2026</span>
+        </div>
+        <div style="background:#FFFFFF;border:2px solid #221B3F;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px">
+          <strong>Linear Algebra and Calculus for Machine Learning and Data Science</strong>
+          <span style="color:#4A4268;font-size:15px">DeepLearning.AI (Coursera) · 2026</span>
+        </div>
+        <div style="background:#FFFFFF;border:2px solid #221B3F;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px">
+          <strong>Hands-on Workshop RNA-seq Based Drug Target Discovery</strong>
+          <span style="color:#4A4268;font-size:15px">Genome Guide (online) · 2026</span>
+        </div>
+        <div style="background:#FFFFFF;border:2px solid #221B3F;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px">
+          <strong>Fundamentals of Bioinformatics (graduate-level course, 18/20)</strong>
+          <span style="color:#4A4268;font-size:15px">Amirkabir University of Technology · 2024</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px">Machine learning and data</h3>
+          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px">
+            <li class="p12" style="padding:6px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">Python</li><li class="p12" style="padding:6px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">PyTorch</li><li class="p12" style="padding:6px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">Hugging Face Transformers</li><li class="p12" style="padding:6px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">scikit-learn</li><li class="p12" style="padding:6px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">Weights &amp; Biases</li><li class="p12" style="padding:6px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">Pandas</li><li class="p12" style="padding:6px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">NumPy</li><li class="p12" style="padding:6px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">SciPy</li><li class="p12" style="padding:6px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">Matplotlib</li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px">Programming</h3>
+          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px">
+            <li class="p13" style="padding:6px 14px;border-radius:999px;background:#C9D3F7;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">C</li><li class="p13" style="padding:6px 14px;border-radius:999px;background:#C9D3F7;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">C++</li><li class="p13" style="padding:6px 14px;border-radius:999px;background:#C9D3F7;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">Java</li><li class="p13" style="padding:6px 14px;border-radius:999px;background:#C9D3F7;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">Kotlin</li><li class="p13" style="padding:6px 14px;border-radius:999px;background:#C9D3F7;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">SQL</li><li class="p13" style="padding:6px 14px;border-radius:999px;background:#C9D3F7;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">R</li><li class="p13" style="padding:6px 14px;border-radius:999px;background:#C9D3F7;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">Assembly</li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px">Tools</h3>
+          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px">
+            <li class="p12" style="padding:6px 14px;border-radius:999px;background:#FCE7F0;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">Git &amp; GitHub</li><li class="p12" style="padding:6px 14px;border-radius:999px;background:#FCE7F0;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">Django</li><li class="p12" style="padding:6px 14px;border-radius:999px;background:#FCE7F0;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">Jetpack Compose</li><li class="p12" style="padding:6px 14px;border-radius:999px;background:#FCE7F0;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">Docker</li><li class="p12" style="padding:6px 14px;border-radius:999px;background:#FCE7F0;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">Linux / Bash</li><li class="p12" style="padding:6px 14px;border-radius:999px;background:#FCE7F0;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">LaTeX</li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px">Bioinformatics</h3>
+          <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px">
+            <li class="p13" style="padding:6px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">Scanpy</li><li class="p13" style="padding:6px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">AnnData</li><li class="p13" style="padding:6px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">RNA-seq analysis</li><li class="p13" style="padding:6px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">PDB</li><li class="p13" style="padding:6px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">FR3D</li><li class="p13" style="padding:6px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">Rfam</li><li class="p13" style="padding:6px 14px;border-radius:999px;background:#E8E0FA;border:2px solid #221B3F;font-weight:700;font-size:15px;transition:transform .15s ease">Infernal (cmscan)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teaching" aria-labelledby="teaching-h" style="position:relative;overflow-x:clip;padding:clamp(56px,8vw,96px) 0;border-top:2.5px solid #221B3F">
+  <div aria-hidden="true" style="position:absolute;left:24px;top:90px;width:clamp(0px,calc((100vw - 1160px) / 2 - 10px),64px);pointer-events:none;opacity:.55;z-index:0"><svg viewBox="0 0 90 50" style="width:100%;animation:floatB 8s ease-in-out infinite"><rect x="4" y="6" width="82" height="38" rx="19" fill="#FCE7F0" stroke="#221B3F" stroke-width="3"></rect><path d="M16 25Q22 12 28 25T40 25T52 25T64 25T76 25" fill="none" stroke="#E58FB2" stroke-width="3" stroke-linecap="round"></path></svg></div>
+  <div style="position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:36px">
+    <div data-reveal="" style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#A8326A">06 · Teaching</span>
+      <h2 id="teaching-h" style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(30px,4.4vw,44px);line-height:1.1">Teaching</h2>
+      <svg width="130" height="14" viewBox="0 0 130 14" aria-hidden="true"><path d="M3 9 Q18 2 33 8 T63 8 T93 8 T127 7" fill="none" stroke="#F4AFC8" stroke-width="5" stroke-linecap="round"></path></svg>
+    </div>
+    <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:start">
+      <article class="p9" style="background:#F8D3E3;color:#221B3F;border:2.5px solid #221B3F;border-radius:24px;box-shadow:5px 5px 0 #221B3F;padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .2s ease,box-shadow .2s ease">
+        <svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true"><path d="M27 4 L52 15 L27 26 L2 15 Z" fill="#FFD66B" stroke="#221B3F" stroke-width="3" stroke-linejoin="round"></path><path d="M12 20 L12 31 Q27 40 42 31 L42 20" fill="#FFFFFF" stroke="#221B3F" stroke-width="3" stroke-linejoin="round"></path><path d="M48 17 L48 30" stroke="#221B3F" stroke-width="3" stroke-linecap="round"></path></svg>
+        <span style="font-weight:700;font-size:15px;color:#A8326A">Fall 2025</span>
+        <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:24px;line-height:1.2">Head Teaching Assistant</h3>
+        <p style="margin:0;font-size:18px">Microprocessors and Assembly Language</p>
+        <span style="font-size:15px">Amirkabir University of Technology (Undergraduate)</span>
+        <ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px">
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>Led and coordinated the TA team: assigned tasks, distributed responsibilities and ensured consistent grading standards.</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>Planned assessments (assignments, quizzes, projects) and oversaw the quality of questions, model answers and rubrics.</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><span aria-hidden="true" style="flex:none;margin-top:7px;width:12px;height:12px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F"></span><span>Served as the primary intermediary between students and the instructor.</span></li>
+          </ul>
+      </article>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px">Teaching Assistant · 2023 – 2026</h3>
+        <p style="margin:0;color:#4A4268;text-wrap:pretty">Prepared homework questions and solution sets, and graded assignments and projects with constructive feedback.</p>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px">
+          <li style="padding:8px 16px;border-radius:14px;background:#FFFFFF;border:2px solid #221B3F;box-shadow:3px 3px 0 #221B3F;font-weight:700">Computer Networks · Spring 2026</li><li style="padding:8px 16px;border-radius:14px;background:#FFFFFF;border:2px solid #221B3F;box-shadow:3px 3px 0 #221B3F;font-weight:700">Software Testing · Spring 2026</li><li style="padding:8px 16px;border-radius:14px;background:#FFFFFF;border:2px solid #221B3F;box-shadow:3px 3px 0 #221B3F;font-weight:700">Software Engineering 2 · Fall 2025</li><li style="padding:8px 16px;border-radius:14px;background:#FFFFFF;border:2px solid #221B3F;box-shadow:3px 3px 0 #221B3F;font-weight:700">Advanced Programming · Fall 2024, Fall 2025</li><li style="padding:8px 16px;border-radius:14px;background:#FFFFFF;border:2px solid #221B3F;box-shadow:3px 3px 0 #221B3F;font-weight:700">Microprocessors &amp; Assembly Language · Spring 2024</li><li style="padding:8px 16px;border-radius:14px;background:#FFFFFF;border:2px solid #221B3F;box-shadow:3px 3px 0 #221B3F;font-weight:700">Differential Equations · Spring 2023</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="languages" aria-labelledby="languages-h" style="position:relative;overflow-x:clip;padding:clamp(48px,7vw,80px) 0;border-top:2.5px solid #221B3F;background:#FFFFFF">
+  <div data-cat="" aria-hidden="true" style="position:absolute;bottom:calc(100% - 2px);left:10%;width:48px;z-index:3;pointer-events:none;line-height:0"><svg viewBox="0 0 74 96" style="width:100%;overflow:visible">
+<g style="transform-origin:56px 0px;animation:swing 2.8s ease-in-out infinite"><path d="M56 0 V14" stroke="#221B3F" stroke-width="1.8"></path><path d="M50 20 L62 28" stroke="#221B3F" stroke-width="3"></path><circle cx="50" cy="20" r="6.5" fill="#C9D3F7" stroke="#221B3F" stroke-width="2.5"></circle><circle cx="63" cy="29" r="5" fill="#F4AFC8" stroke="#221B3F" stroke-width="2.5"></circle></g>
+<path d="M14 92 Q2 86 6 70" fill="none" stroke="#221B3F" stroke-width="10" stroke-linecap="round"></path><path d="M14 92 Q2 86 6 70" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"></path>
+<path d="M16 93 Q12 68 23 58 L43 58 Q55 68 51 93 Z" fill="#FFFFFF" stroke="#221B3F" stroke-width="3" stroke-linejoin="round"></path>
+<g style="transform-box:fill-box;transform-origin:50% 100%;animation:swipeUp 2.8s ease-in-out infinite"><path d="M44 66 Q48 52 46 42" fill="none" stroke="#221B3F" stroke-width="9" stroke-linecap="round"></path><path d="M44 66 Q48 52 46 42" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path></g>
+<path d="M19 42 L18 28 L29 36Z" fill="#FFFFFF" stroke="#221B3F" stroke-width="2.5" stroke-linejoin="round"></path><path d="M38 36 L49 29 L47 43Z" fill="#FFFFFF" stroke="#221B3F" stroke-width="2.5" stroke-linejoin="round"></path>
+<circle cx="33" cy="47" r="14" fill="#FFFFFF" stroke="#221B3F" stroke-width="3"></circle>
+<path d="M20.5 36 L20 31 L25 34Z M42 34 L46 31 L45.5 37Z" fill="#F8D3E3"></path>
+<circle cx="28" cy="45" r="3.8" fill="#8EC5F5" stroke="#221B3F" stroke-width="1.6"></circle><circle cx="39" cy="45" r="3.8" fill="#8EC5F5" stroke="#221B3F" stroke-width="1.6"></circle>
+<ellipse cx="29" cy="44" rx="1.3" ry="2.6" fill="#221B3F"></ellipse><ellipse cx="40" cy="44" rx="1.3" ry="2.6" fill="#221B3F"></ellipse>
+<path d="M32 52 L35 52 L33.5 54Z" fill="#F4AFC8"></path>
+<ellipse cx="27" cy="93" rx="6.5" ry="3.4" fill="#FFFFFF" stroke="#221B3F" stroke-width="2.5"></ellipse>
+</svg></div>
+  <div style="position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:32px">
+    <div data-reveal="" style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#A8326A">07 · Languages</span>
+      <h2 id="languages-h" style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(30px,4.4vw,44px);line-height:1.1">Languages I speak</h2>
+      <svg width="130" height="14" viewBox="0 0 130 14" aria-hidden="true"><path d="M3 9 Q18 2 33 8 T63 8 T93 8 T127 7" fill="none" stroke="#F4AFC8" stroke-width="5" stroke-linecap="round"></path></svg>
+    </div>
+    <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px">
+      <div style="background:#FFFFFF;border:2.5px solid #221B3F;border-radius:22px;box-shadow:4px 4px 0 #221B3F;padding:20px 22px;display:flex;align-items:center;gap:16px">
+        <span aria-hidden="true" style="flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#DCE3FA;border:2px solid #221B3F;font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px">EN</span>
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <strong style="font-size:19px">English</strong>
+          <span style="color:#4A4268">TOEFL iBT band 5.5/6 · CEFR C1 · Sep 2026</span>
+        </div>
+      </div>
+      <div style="background:#FFFFFF;border:2.5px solid #221B3F;border-radius:22px;box-shadow:4px 4px 0 #221B3F;padding:20px 22px;display:flex;align-items:center;gap:16px">
+        <span aria-hidden="true" lang="fa" style="flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#F8D3E3;border:2px solid #221B3F;font-family:'Vazirmatn',sans-serif;font-weight:700;font-size:20px">فا</span>
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <strong style="font-size:19px">Persian <span lang="fa" style="font-family:'Vazirmatn',sans-serif;font-weight:500;color:#A8326A">فارسی</span></strong>
+          <span style="color:#4A4268">Native</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contact-h" style="position:relative;overflow-x:clip;padding:clamp(56px,8vw,96px) 0;border-top:2.5px solid #221B3F;background:transparent">
+  <div aria-hidden="true" style="position:absolute;right:24px;top:90px;width:clamp(0px,calc((100vw - 1160px) / 2 - 10px),64px);pointer-events:none;opacity:.55;z-index:0"><svg viewBox="0 0 74 74" style="width:100%;animation:floatB 11s ease-in-out infinite"><circle cx="37" cy="37" r="32" fill="none" stroke="#B9C6F2" stroke-width="6" stroke-dasharray="0.5 8" stroke-linecap="round"></circle><circle cx="37" cy="37" r="26" fill="#DCE3FA" stroke="#221B3F" stroke-width="3"></circle><circle cx="40" cy="34" r="12" fill="#8FA4EA" stroke="#221B3F" stroke-width="2.5"></circle></svg></div>
+  <div style="position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:36px">
+    <div data-reveal="" style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#A8326A">08 · Contact</span>
+      <h2 id="contact-h" style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(30px,4.4vw,44px);line-height:1.1">Say hello</h2>
+      <svg width="130" height="14" viewBox="0 0 130 14" aria-hidden="true"><path d="M3 9 Q18 2 33 8 T63 8 T93 8 T127 7" fill="none" stroke="#F4AFC8" stroke-width="5" stroke-linecap="round"></path></svg>
+    </div>
+    <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;align-items:stretch">
+      <div style="background:#FFFFFF;border:2.5px solid #221B3F;border-radius:24px;box-shadow:5px 5px 0 #221B3F;padding:24px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;gap:12px">
+          
+            <svg width="56" height="56" viewBox="0 0 120 120" aria-hidden="true" style="flex:none;animation:floatA 6s ease-in-out infinite"><ellipse cx="60" cy="68" rx="36" ry="34" fill="#F7D5BE" stroke="#221B3F" stroke-width="5"></ellipse><path d="M96 66 Q100 36 80 26 Q56 16 36 28 Q20 40 23 72 Q28 62 33 64 Q40 50 54 49 Q68 47 76 40 Q85 48 92 47 Q96 55 96 66Z" fill="#A8754C" stroke="#221B3F" stroke-width="5" stroke-linejoin="round"></path><path d="M41 73 Q47 66 53 73" fill="none" stroke="#221B3F" stroke-width="4.5" stroke-linecap="round"></path><path d="M67 73 Q73 66 79 73" fill="none" stroke="#221B3F" stroke-width="4.5" stroke-linecap="round"></path><ellipse cx="38" cy="84" rx="6" ry="4" fill="#F4AFC8"></ellipse><ellipse cx="82" cy="84" rx="6" ry="4" fill="#F4AFC8"></ellipse><path d="M50 85 Q60 96 70 85" fill="#221B3F" stroke="#221B3F" stroke-width="4" stroke-linejoin="round"></path></svg>
+          
+          <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px">Email me</h3>
+        </div>
+        <p style="margin:0;color:#4A4268">The quickest way to reach me.</p>
+        <a class="p3" href="mailto:hastikabirsamadi@gmail.com" style="display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid #221B3F;text-decoration:none;color:#221B3F;font-weight:700;overflow-wrap:anywhere;transition:background .15s ease"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E58FB2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M3 7l9 6 9-6"></path></svg><span>hastikabirsamadi<wbr>@gmail.com</span></a>
+      </div>
+      <div style="background:#FFFFFF;border:2.5px solid #221B3F;border-radius:24px;box-shadow:5px 5px 0 #221B3F;padding:24px;display:flex;flex-direction:column;gap:14px">
+        <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px">Find me online</h3>
+        <p style="margin:0;color:#4A4268">My code and my professional profile.</p>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <a class="p3" href="https://github.com/Hastikabirsamadi" style="display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid #221B3F;text-decoration:none;color:#221B3F;font-weight:700;overflow-wrap:anywhere;transition:background .15s ease"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E58FB2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"></path></svg>GitHub · Hastikabirsamadi</a>
+          <a class="p3" href="https://www.linkedin.com/in/hasti-kabirsamadi-0779b7319" style="display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid #221B3F;text-decoration:none;color:#221B3F;font-weight:700;overflow-wrap:anywhere;transition:background .15s ease"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E58FB2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 10v7M8 7v.01M12 17v-7M12 13a3 3 0 0 1 6 0v4"></path></svg>LinkedIn · Hasti KabirSamadi</a>
+        </div>
+      </div>
+      <div style="background:#FFFFFF;border:2.5px solid #221B3F;border-radius:24px;box-shadow:5px 5px 0 #221B3F;padding:24px;display:flex;flex-direction:column;gap:14px">
+        <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px">Download my CV</h3>
+        <p style="margin:0;color:#4A4268">One version for each field I apply to.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="p8" href="cv-bioinformatics.pdf" download="" style="padding:8px 16px;border-radius:999px;background:#F8D3E3;border:2px solid #221B3F;color:#221B3F;text-decoration:none;font-weight:700;font-size:15px">Bioinformatics</a>
+          <a class="p8" href="cv-cs.pdf" download="" style="padding:8px 16px;border-radius:999px;background:#F8D3E3;border:2px solid #221B3F;color:#221B3F;text-decoration:none;font-weight:700;font-size:15px">Computer Science</a>
+          <a class="p8" href="cv-ai.pdf" download="" style="padding:8px 16px;border-radius:999px;background:#F8D3E3;border:2px solid #221B3F;color:#221B3F;text-decoration:none;font-weight:700;font-size:15px">AI</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer style="position:relative;border-top:2.5px solid #221B3F;background:#221B3F;color:#F0F3FD">
+  <div aria-hidden="true" style="position:absolute;right:clamp(20px,10vw,160px);top:-58px;width:78px;z-index:2"><svg viewBox="0 0 100 84" style="width:100%;display:block"><path d="M14.899999999999999 40.6 Q14.899999999999999 10.899999999999999 23 5.5 Q36.5 16.299999999999997 41.9 21.7Z M85.1 40.6 Q85.1 10.899999999999999 77 5.5 Q63.5 16.299999999999997 58.1 21.7Z" fill="#FFFFFF" stroke="#221B3F" stroke-width="4.32" stroke-linejoin="round"></path><path d="M21.65 32.5 L23.674999999999997 13.599999999999994 L35.15 23.049999999999997Z M78.35 32.5 L76.325 13.599999999999994 L64.85 23.049999999999997Z" fill="#F8D3E3"></path><path d="M90.5 46.0Q96.8 52.8 88.1 57.1Q91.2 65.7 81.0 66.8Q80.5 76.2 70.3 74.1Q66.3 83.0 57.0 77.9Q50.0 85.4 43.0 77.9Q33.7 83.0 29.8 74.1Q19.5 76.2 19.0 66.8Q8.8 65.7 11.9 57.1Q3.2 52.8 9.5 46.0Q3.2 39.2 11.9 34.9Q8.8 26.3 19.0 25.2Q19.5 15.8 29.7 17.9Q33.7 9.0 43.0 14.1Q50.0 6.6 57.0 14.1Q66.3 9.0 70.2 17.9Q80.5 15.8 81.0 25.2Q91.2 26.3 88.1 34.9Q96.8 39.2 90.5 46.0Z" fill="#FFFFFF" stroke="#221B3F" stroke-width="3.5" stroke-linejoin="round"></path>
+ <g style="transform-box:fill-box;transform-origin:center;animation:blink 6s 2.3s infinite">
+ <circle cx="36.5" cy="46" r="9.18" fill="#8EC5F5" stroke="#221B3F" stroke-width="3.24"></circle>
+ <circle cx="63.5" cy="46" r="9.18" fill="#8EC5F5" stroke="#221B3F" stroke-width="3.24"></circle>
+ <ellipse cx="36.5" cy="46.675" rx="3.105" ry="5.670000000000001" fill="#221B3F"></ellipse>
+ <ellipse cx="63.5" cy="46.675" rx="3.105" ry="5.670000000000001" fill="#221B3F"></ellipse>
+ <circle cx="39.2" cy="42.625" r="2.43" fill="#FFFFFF"></circle>
+ <circle cx="66.2" cy="42.625" r="2.43" fill="#FFFFFF"></circle>
+ </g>
+ <path d="M27.724999999999998 40.6 l-4.050000000000001 -3.375 M72.275 40.6 l4.050000000000001 -3.375" stroke="#221B3F" stroke-width="2.7" stroke-linecap="round"></path>
+ <ellipse cx="25.7" cy="58.15" rx="6.075" ry="3.5100000000000002" fill="#F8D3E3"></ellipse>
+ <ellipse cx="74.3" cy="58.15" rx="6.075" ry="3.5100000000000002" fill="#F8D3E3"></ellipse>
+ <path d="M45.95 56.8 L54.05 56.8 L50 60.85Z" fill="#F4AFC8" stroke="#221B3F" stroke-width="1.89" stroke-linejoin="round"></path>
+ <path d="M43.25 64.225 Q46.625 68.275 50 62.875 Q53.375 68.275 56.75 64.225" fill="none" stroke="#221B3F" stroke-width="2.43" stroke-linecap="round"></path></svg><span style="position:absolute;left:14px;bottom:-4px;width:18px;height:11px;border-radius:9px;background:#FFFFFF;border:3px solid #221B3F"></span><span style="position:absolute;right:14px;bottom:-4px;width:18px;height:11px;border-radius:9px;background:#FFFFFF;border:3px solid #221B3F"></span></div>
+  <div style="position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:28px clamp(16px,4vw,40px);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;font-size:15px">
+    <span>© 2026 Hasti KabirSamadi · Tehran, Iran</span>
+    <a class="p14" href="https://aut.ac.ir/" target="_blank" rel="noopener" style="color:#F0F3FD;font-weight:700">Amirkabir University of Technology</a>
+    <a class="p14" href="#top" style="color:#FFD66B;font-weight:700">Back to top ↑</a>
+  </div>
+</footer>
+<script src="site.js"></script>
 </body>
 </html>
