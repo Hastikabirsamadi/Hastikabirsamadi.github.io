@@ -351,35 +351,40 @@ a:hover{color:#A8326A}
                 <span aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F;display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px">2</span>
                 <h5 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;line-height:1.25">The base-pair head</h5>
               </div>
-              <p style="margin:0;font-size:16px;line-height:1.6;text-wrap:pretty">I scored all 144 attention maps against the real base pairs. One head, <strong>layer 11, head 6</strong>, recovers canonical pairs with <strong>mean AUPRC 0.65</strong>, ahead of every other head, chance and the model's built-in pairing prior.</p>
+              <p style="margin:0;font-size:16px;line-height:1.6;text-wrap:pretty">I scored every attention map against the real base pairs. One head, <strong>layer 11, head 6</strong>, finds canonical pairs with <strong>mean AUPRC 0.74</strong>, about 80 times chance and 20 times the model's built-in pairing prior. With the prior switched off, it still scores 0.73.</p>
             </li>
             <li style="background:#FFFFFF;border:2px solid #221B3F;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
               <div style="display:flex;align-items:center;gap:12px">
                 <span aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F;display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px">3</span>
                 <h5 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;line-height:1.25">What it depends on</h5>
               </div>
-              <p style="margin:0;font-size:16px;line-height:1.6;text-wrap:pretty">I switched heads off on 104 chains and compared with paired Wilcoxon tests. Heads 2, 5 and 9 feed the base-pair head: without head 2, AUPRC fell from <strong>0.65 to 0.49</strong>, worse on 99 of 104 chains. The signal is spread across layers, and only layer 10 was needed on its own.</p>
+              <p style="margin:0;font-size:16px;line-height:1.6;text-wrap:pretty">I switched heads off on 104 chains and compared with paired Wilcoxon tests. Heads 2, 5 and 9 feed the base-pair head: without head 2, its AUPRC on these chains fell from <strong>0.65 to 0.49</strong>, worse on 99 of 104. Switching off any single layer cost little, so the work is spread across layers.</p>
             </li>
             <li style="background:#FFFFFF;border:2px solid #221B3F;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
               <div style="display:flex;align-items:center;gap:12px">
                 <span aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F;display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px">4</span>
                 <h5 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;line-height:1.25">Non-canonical pairs</h5>
               </div>
-              <p style="margin:0;font-size:16px;line-height:1.6;text-wrap:pretty">I scored non-canonical pairs again with the canonical pairs and the cells next to them left out. Layer 12, head 6 still finds them at <strong>42 times chance</strong>, above chance on 279 of 283 chains, so it sees them away from helices too.</p>
+              <p style="margin:0;font-size:16px;line-height:1.6;text-wrap:pretty">With the canonical pairs and their neighbours left out, layer 12, head 6 still finds non-canonical pairs at <strong>42 times chance</strong>, on 279 of 283 chains. The signal is real but weak in absolute terms, with an AUPRC of 0.10.</p>
             </li>
             <li style="background:#FFFFFF;border:2px solid #221B3F;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
               <div style="display:flex;align-items:center;gap:12px">
                 <span aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F;display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px">5</span>
                 <h5 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;line-height:1.25">Loop types</h5>
               </div>
-              <p style="margin:0;font-size:16px;line-height:1.6;text-wrap:pretty">I labelled each base by loop type (stem, hairpin, internal loop, bulge, multiloop or exterior), leaving out bases in pseudoknots. A linear probe on chains it had never seen reached <strong>58% balanced accuracy</strong> at layer 10, against 37% from the sequence alone and 17% by chance.</p>
+              <p style="margin:0;font-size:16px;line-height:1.6;text-wrap:pretty">A linear probe on the embeddings, tested on chains it had never seen, reads loop types (stem, hairpin, bulge and so on) better than one given only the sequence and position: <strong>0.48 vs 0.41</strong> balanced accuracy. The gain halves when whole RNA families are held out.</p>
             </li>
-            <li style="border:2px dashed #E58FB2;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+            <li style="background:#FFFFFF;border:2px solid #221B3F;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
               <div style="display:flex;align-items:center;gap:12px">
-                <span aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:50%;background:#E8E0FA;border:2px solid #221B3F;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#221B3F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-                <h5 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;line-height:1.25">Next</h5>
+                <span aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:50%;background:#F4AFC8;border:2px solid #221B3F;display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px">6</span>
+                <h5 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;line-height:1.25">Pseudoknots</h5>
               </div>
-              <p style="margin:0;font-size:16px;line-height:1.6;text-wrap:pretty">Testing whether the model can find pseudoknots, checking the probe on RNA families it has never seen, and then moving on to 3D motifs.</p>
+              <p style="margin:0;font-size:16px;line-height:1.6;text-wrap:pretty">No single head picks out pseudoknot pairs. Yet the embeddings tell pseudoknot stem bases from ordinary ones, with <strong>AUROC 0.77 vs 0.65</strong> from sequence and position, and the gain holds on unseen families. The information is spread thinly over many heads.</p>
+            </li>
+            <li style="grid-column:1/-1;border:2px dashed #E58FB2;border-radius:18px;padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <span aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:50%;background:#E8E0FA;border:2px solid #221B3F;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#221B3F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+              <h5 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;line-height:1.25">Next</h5>
+              <p style="margin:0;font-size:16px;line-height:1.6;flex:1 1 280px;text-wrap:pretty">3D motifs, and a comparison with RiNALMo, a model trained without a pairing prior.</p>
             </li>
           </ol>
         </article>

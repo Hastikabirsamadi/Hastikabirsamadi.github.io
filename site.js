@@ -25,7 +25,7 @@
     $('[data-mouth="hot"]').style.display = hot ? '' : 'none';
     $('[data-mouth="cold"]').style.display = hot ? 'none' : '';
     caption.textContent = hot
-      ? 'Layer 11, head 6: the best head at finding RNA base pairs (mean AUPRC 0.65).'
+      ? 'Layer 11, head 6: the best head at finding RNA base pairs (mean AUPRC 0.74).'
       : 'Hover or tap the grid to find the best head.';
   }
   ['mouseenter', 'focus', 'click'].forEach(function (n) { grid.addEventListener(n, function () { setHot(true); }); });
